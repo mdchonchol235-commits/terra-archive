@@ -7,6 +7,7 @@ jobs:
   verify-fb:
     runs-on: ubuntu-latest
     env:
+      PYTHONPATH: ${{ github.workspace }}
       FB_APP_ID: ${{ secrets.FB_APP_ID }}
       FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
       FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
@@ -29,4 +30,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python scripts/live_status_checker.py
+      - run: python -m scripts.live_status_checker
