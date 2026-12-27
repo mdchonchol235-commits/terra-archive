@@ -1,0 +1,21 @@
+name: Publish Video (YouTube Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "Comma-separated languages"
+        required: false
+        default: "en"
+      video_type:
+        description: "short / medium / deep_dive"
+        required: false
+        default: "short"
+
+jobs:
+  dispatch-generate:
+    uses: ./.github/workflows/generate_video.yml
+    with:
+      video_type: ${{ inputs.video_type }}
+      batch_slot: short_1
+    secrets: inherit
