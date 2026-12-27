@@ -24,6 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
+      PYTHONPATH: ${{ github.workspace }}
       SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
       SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
       FB_APP_ID: ${{ secrets.FB_APP_ID }}
@@ -53,7 +54,7 @@ jobs:
           if [ -n "${{ inputs.languages }}" ]; then
             ARGS="$ARGS --languages ${{ inputs.languages }}"
           fi
-          python scripts/auto_first_comment.py $ARGS
+          python -m scripts.auto_first_comment $ARGS
       - name: Sync local DB updates
         if: always()
         run: |
