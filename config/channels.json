@@ -1,0 +1,192 @@
+{
+  "brand": {
+    "name": "Terra Archive",
+    "niche": "Earth's Hidden Realms — Deep Sea Mysteries, Unexplored Jungles, Rare & Bizarre Wildlife, Extraordinary Flora",
+    "style": "Cinematic nature documentary & science-backed storytelling",
+    "music_free": true,
+    "palette": {
+      "primary_dark": "#060D14",
+      "accent_ocean": "#00E5FF",
+      "accent_jungle": "#10B981",
+      "accent_gold": "#D4AF37",
+      "text_primary": "#F5F7FA"
+    }
+  },
+  "channels": {
+    "ja": {
+      "lang": "ja",
+      "language_name": "Japanese",
+      "native_name": "日本語",
+      "name": "Terra Archive 日本語",
+      "handle": "@terraarchivejptv",
+      "country": "JP",
+      "timezone": "Asia/Tokyo",
+      "subtitle": "地球に隠された未知の世界",
+      "voice": "ja-JP-KeitaNeural",
+      "voice_rate": "+0%",
+      "youtube_channel_id": "UCtA9KFsYFpZoJegtdUMeQ0g",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_JA",
+      "fb_page_id_env": "FB_PAGE_ID_JA",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_JA",
+      "fb_page_id_default": "1560547480470366",
+      "publish_slots": {
+        "short_1": "10:00",
+        "short_2": "15:00",
+        "long": "20:00"
+      },
+      "default_hashtags": ["#深海", "#秘境", "#自然ドキュメンタリー", "#野生生物", "#TerraArchive"],
+      "keywords": "深海, マリアナ海溝, 発光生物, 秘境ジャングル, アマゾン, 希少生物, 植物, 自然ドキュメンタリー, Terra Archive",
+      "description": "Terra Archive 日本語へようこそ。マリアナ海溝の深海ミステリー、未踏のジャングル、希少な野生生物、発光キノコや古代樹など、地球に隠された未知の世界をシネマティックなドキュメンタリーでお届けします。"
+    },
+    "ko": {
+      "lang": "ko",
+      "language_name": "Korean",
+      "native_name": "한국어",
+      "name": "Terra Archive 한국어",
+      "handle": "@terraarchivekr",
+      "country": "KR",
+      "timezone": "Asia/Seoul",
+      "subtitle": "지구의 숨겨진 세계",
+      "voice": "ko-KR-InJoonNeural",
+      "voice_rate": "+0%",
+      "youtube_channel_id": "UC3Acg77IiRYg_7T4yw0AsGg",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_KO",
+      "fb_page_id_env": "FB_PAGE_ID_KO",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_KO",
+      "fb_page_id_default": "1521546944377944",
+      "publish_slots": {
+        "short_1": "10:30",
+        "short_2": "15:30",
+        "long": "20:30"
+      },
+      "default_hashtags": ["#심해", "#자연다큐", "#야생동물", "#신비한지구", "#TerraArchive"],
+      "keywords": "심해, 마리아나 해구, 발광 생물, 미지의 정글, 아마존, 희귀 야생동물, 고대 나무, 자연 다큐멘터리, Terra Archive",
+      "description": "Terra Archive 한국어에 오신 것을 환영합니다. 마리아나 해구의 심해 미스터리, 미탐사 정글, 희귀 야생동물, 신비로운 식물까지 지구의 숨겨진 세계를 시네마틱 다큐멘터리로 탐험하세요."
+    },
+    "de": {
+      "lang": "de",
+      "language_name": "German",
+      "native_name": "Deutsch",
+      "name": "Terra Archive Deutsch",
+      "handle": "@terraarchivede",
+      "country": "DE",
+      "timezone": "Europe/Berlin",
+      "subtitle": "VERBORGENE WELTEN DER ERDE",
+      "voice": "de-DE-ConradNeural",
+      "voice_rate": "-2%",
+      "youtube_channel_id": "UCA_-rcswKyd6f7dejrqmO8A",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_DE",
+      "fb_page_id_env": "FB_PAGE_ID_DE",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_DE",
+      "fb_page_id_default": "1554017404459448",
+      "publish_slots": {
+        "short_1": "09:00",
+        "short_2": "14:00",
+        "long": "19:30"
+      },
+      "default_hashtags": ["#Tiefsee", "#NaturDoku", "#Wildtiere", "#Regenwald", "#TerraArchive"],
+      "keywords": "Tiefsee, Marianengraben, Biolumineszenz, Dschungel, Amazonas, Kongo, seltene Tiere, Naturdokumentation, Terra Archive",
+      "description": "Willkommen bei Terra Archive Deutsch. Kinoreife Naturdokumentationen über die Geheimnisse der Tiefsee, unerforschte Dschungel, bizarre Wildtiere und außergewöhnliche Pflanzen unserer Erde."
+    },
+    "fr": {
+      "lang": "fr",
+      "language_name": "French",
+      "native_name": "Français",
+      "name": "Terra Archive Français",
+      "handle": "@terraarchivefr",
+      "country": "FR",
+      "timezone": "Europe/Paris",
+      "subtitle": "LES MONDES CACHÉS DE LA TERRE",
+      "voice": "fr-FR-HenriNeural",
+      "voice_rate": "-2%",
+      "youtube_channel_id": "UC4guI5nbbSRMhlRgUWrPV5g",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_FR",
+      "fb_page_id_env": "FB_PAGE_ID_FR",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_FR",
+      "fb_page_id_default": "1555746807616740",
+      "publish_slots": {
+        "short_1": "09:30",
+        "short_2": "14:30",
+        "long": "20:00"
+      },
+      "default_hashtags": ["#Abysses", "#DocumentaireNature", "#FauneSauvage", "#Jungle", "#TerraArchive"],
+      "keywords": "abysses, fosse des Mariannes, bioluminescence, jungle inexplorée, Amazonie, Congo, faune rare, documentaire nature, Terra Archive",
+      "description": "Bienvenue sur Terra Archive Français. Explorez les mondes cachés de la Terre : mystères des abysses, jungles inexplorées, créatures rares et flore extraordinaire en format documentaire cinématographique."
+    },
+    "pt": {
+      "lang": "pt",
+      "language_name": "Portuguese",
+      "native_name": "Português",
+      "name": "Terra Archive Português",
+      "handle": "@terraarchivept",
+      "country": "BR",
+      "timezone": "America/Sao_Paulo",
+      "subtitle": "REINOS OCULTOS DA TERRA",
+      "voice": "pt-BR-AntonioNeural",
+      "voice_rate": "+0%",
+      "youtube_channel_id": "UC9NjSPkxgeYUsd3U__oK5yA",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_PT",
+      "fb_page_id_env": "FB_PAGE_ID_PT",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_PT",
+      "fb_page_id_default": "1623564567497579",
+      "publish_slots": {
+        "short_1": "08:30",
+        "short_2": "13:30",
+        "long": "19:30"
+      },
+      "default_hashtags": ["#FundoDoMar", "#Natureza", "#VidaSelvagem", "#Documentario", "#TerraArchive"],
+      "keywords": "fundo do mar, Fossa das Marianas, bioluminescência, Amazônia, Congo, animais raros, plantas extraordinárias, documentário natureza, Terra Archive",
+      "description": "Bem-vindo ao Terra Archive Português. Documentários cinematográficos sobre os mistérios do oceano profundo, selvas inexploradas, animais bizarros e plantas extraordinárias da Terra."
+    },
+    "es": {
+      "lang": "es",
+      "language_name": "Spanish",
+      "native_name": "Español",
+      "name": "Terra Archive Español",
+      "handle": "@terraarchivees",
+      "country": "MX",
+      "timezone": "America/Mexico_City",
+      "subtitle": "REINOS OCULTOS DE LA TIERRA",
+      "voice": "es-MX-JorgeNeural",
+      "voice_rate": "+0%",
+      "youtube_channel_id": "UC565zVuJqhE_-VvDYO-G8BA",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN_ES",
+      "fb_page_id_env": "FB_PAGE_ID_ES",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN_ES",
+      "fb_page_id_default": "1559066850619287",
+      "publish_slots": {
+        "short_1": "08:30",
+        "short_2": "13:30",
+        "long": "19:00"
+      },
+      "default_hashtags": ["#MarProfundo", "#Naturaleza", "#VidaSalvaje", "#Documental", "#TerraArchive"],
+      "keywords": "mar profundo, Fosa de las Marianas, bioluminiscencia, selvas inexploradas, Amazonas, Congo, animales raros, flora extraordinaria, Terra Archive",
+      "description": "Bienvenido a Terra Archive Español. Documentales cinematográficos sobre los misterios del océano profundo, selvas vírgenes, fauna rara y la flora más extraordinaria del planeta."
+    },
+    "en": {
+      "lang": "en",
+      "language_name": "English",
+      "native_name": "English",
+      "name": "Terra Archive",
+      "handle": "@terraarchivehq",
+      "country": "US",
+      "timezone": "America/New_York",
+      "subtitle": "EARTH'S HIDDEN REALMS",
+      "voice": "en-US-AndrewMultilingualNeural",
+      "voice_rate": "-2%",
+      "youtube_channel_id": "UCXXhvLRMhMlPTpw-EDkbr_Q",
+      "youtube_token_env": "YOUTUBE_REFRESH_TOKEN",
+      "fb_page_id_env": "FB_PAGE_ID",
+      "fb_token_env": "FB_PAGE_ACCESS_TOKEN",
+      "fb_page_id_default": "1424598534079755",
+      "publish_slots": {
+        "short_1": "09:00",
+        "short_2": "14:00",
+        "long": "19:30"
+      },
+      "default_hashtags": ["#DeepSea", "#HiddenRealms", "#Wildlife", "#NatureDocumentary", "#TerraArchive"],
+      "keywords": "deep sea mysteries, Mariana Trench, bioluminescence, unexplored jungles, Amazon, Congo, rare wildlife, glowing fungi, nature documentary, Terra Archive",
+      "description": "Welcome to Terra Archive — cinematic documentaries exploring Earth's hidden realms: deep-sea abysses, unexplored jungles, rare wildlife, and extraordinary flora backed by science."
+    }
+  }
+}
