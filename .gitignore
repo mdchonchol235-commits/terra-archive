@@ -1,0 +1,32 @@
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary & rendered output
+temp/
+output/
+tmp/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+
+# Media outputs (block generated binaries)
+*.mp4
+*.mp3
+*.m4a
+*.jpg
+*.jpeg
+*.png
+*.wav
+*.zip
+*.webp
+
+# Keep required brand assets, SFX, and font folder
+!sfx/**/*.wav
+!fonts/*
+!fonts/.gitkeep
+!assets/watermark.png
