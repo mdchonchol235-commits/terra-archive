@@ -242,7 +242,9 @@
       "pending_comment_text": "Você teria coragem de explorar o fundo de um lago subaquático tóxico?",
       "id": "84aac6d9-ce07-4d5c-9afc-9c9f00ac48aa",
       "created_at": "2026-12-27T20:44:25.151894+00:00",
-      "updated_at": "2026-12-27T20:44:25.151894+00:00"
+      "updated_at": "2026-12-27T21:03:33.596235+00:00",
+      "facebook_comment_id": "1004687459101558_2599653607203635",
+      "facebook_commented_at": "2026-12-27T21:03:33.596218+00:00"
     },
     {
       "topic_key": "brine_pools_underwater_lakes",
@@ -290,7 +292,9 @@
       "pending_comment_text": "¿Te atreverías a explorar el fondo de un lago submarino tóxico?",
       "id": "d0058fe1-0ca7-4b45-94a5-808cf95db3de",
       "created_at": "2026-12-27T20:46:51.938852+00:00",
-      "updated_at": "2026-12-27T20:46:51.938852+00:00"
+      "updated_at": "2026-12-27T21:03:36.449733+00:00",
+      "facebook_comment_id": "2941187216237500_1166303712887746",
+      "facebook_commented_at": "2026-12-27T21:03:36.449716+00:00"
     }
   ],
   "topic_history": [
