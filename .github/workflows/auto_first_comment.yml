@@ -1,0 +1,67 @@
+name: Auto First Comment (Facebook)
+
+on:
+  workflow_dispatch:
+    inputs:
+      languages:
+        description: "Optional comma-separated languages"
+        required: false
+        default: ""
+      hours_back:
+        description: "Catch-up window in hours"
+        required: false
+        default: "48"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: terra-archive-fb-comment
+  cancel-in-progress: false
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      FB_APP_ID: ${{ secrets.FB_APP_ID }}
+      FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_PAGE_ID_ES: ${{ secrets.FB_PAGE_ID_ES }}
+      FB_PAGE_ID_PT: ${{ secrets.FB_PAGE_ID_PT }}
+      FB_PAGE_ID_FR: ${{ secrets.FB_PAGE_ID_FR }}
+      FB_PAGE_ID_DE: ${{ secrets.FB_PAGE_ID_DE }}
+      FB_PAGE_ID_JA: ${{ secrets.FB_PAGE_ID_JA }}
+      FB_PAGE_ID_KO: ${{ secrets.FB_PAGE_ID_KO }}
+      FB_PAGE_ACCESS_TOKEN: ${{ secrets.FB_PAGE_ACCESS_TOKEN }}
+      FB_PAGE_ACCESS_TOKEN_ES: ${{ secrets.FB_PAGE_ACCESS_TOKEN_ES }}
+      FB_PAGE_ACCESS_TOKEN_PT: ${{ secrets.FB_PAGE_ACCESS_TOKEN_PT }}
+      FB_PAGE_ACCESS_TOKEN_FR: ${{ secrets.FB_PAGE_ACCESS_TOKEN_FR }}
+      FB_PAGE_ACCESS_TOKEN_DE: ${{ secrets.FB_PAGE_ACCESS_TOKEN_DE }}
+      FB_PAGE_ACCESS_TOKEN_JA: ${{ secrets.FB_PAGE_ACCESS_TOKEN_JA }}
+      FB_PAGE_ACCESS_TOKEN_KO: ${{ secrets.FB_PAGE_ACCESS_TOKEN_KO }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: |
+          ARGS="--hours-back ${{ inputs.hours_back || '48' }}"
+          if [ -n "${{ inputs.languages }}" ]; then
+            ARGS="$ARGS --languages ${{ inputs.languages }}"
+          fi
+          python scripts/auto_first_comment.py $ARGS
+      - name: Sync local DB updates
+        if: always()
+        run: |
+          git config user.name "terra-archive-bot"
+          git config user.email "bot@terra-archive.local"
+          git add data/local_db.json || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update FB comment state [skip ci]"
+            git pull --rebase -X ours origin main || true
+            git push origin HEAD:main || true
+          fi
