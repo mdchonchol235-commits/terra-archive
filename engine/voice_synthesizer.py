@@ -189,13 +189,15 @@ def build_gold_karaoke_ass(
     height: int = 1920,
     lang: str = "en",
 ) -> Path:
-    """Build gold karaoke .ass subtitles with 1-word orphan merging."""
+    """Build crisp, strictly bottom-centered gold karaoke .ass subtitles with orphan merging."""
     font_name = "Noto Sans CJK JP" if lang == "ja" else ("Noto Sans CJK KR" if lang == "ko" else "Montserrat")
-    font_size = 64 if height > width else 48
-    margin_v = int(height * 0.16) if height > width else int(height * 0.08)
+    is_vertical = height > width
+    font_size = (46 if lang in ("ja", "ko") else 52) if is_vertical else (38 if lang in ("ja", "ko") else 42)
+    margin_v = int(height * 0.14) if is_vertical else int(height * 0.065)
+    margin_lr = 84 if is_vertical else 110
 
-    # Group into lines of up to 4 words (merge 1-word orphan into previous line)
-    max_words = 4 if height > width else 7
+    # Group into short readable lines (merge 1-word orphan into previous line)
+    max_words = 3 if (is_vertical and lang in ("de", "fr", "es", "pt")) else (4 if is_vertical else 7)
     groups: List[List[Dict]] = []
     for i in range(0, len(words), max_words):
         groups.append(words[i : i + max_words])
@@ -203,15 +205,17 @@ def build_gold_karaoke_ass(
         groups[-2].extend(groups[-1])
         groups.pop()
 
+    # WrapStyle: 0 = smart balanced wrapping so text NEVER overflows or jumps awkwardly!
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
 PlayResY: {height}
-WrapStyle: 2
+WrapStyle: 0
+ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{font_size},&H0037AFD4,&H00FAF7F5,&H00140D06,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,60,60,{margin_v},1
+Style: Default,{font_name},{font_size},&H0037AFD4,&H00FAF7F5,&H00140D06,&H96000000,-1,0,0,0,100,100,0,0,1,3.5,2,2,{margin_lr},{margin_lr},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -225,10 +229,15 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         parts: List[str] = []
         for w in grp:
             dur_cs = max(8, int(round((w["end"] - w["start"]) * 100)))
-            safe_word = str(w["word"]).replace("{", "").replace("}", "")
+            safe_word = str(w["word"]).replace("{", "").replace("}", "").replace("\n", " ").strip()
+            if not safe_word:
+                continue
             parts.append(f"{{\\kf{dur_cs}}}{safe_word}")
-        text = " ".join(parts) if lang not in ("ja",) else "".join(parts)
-        lines.append(f"Dialogue: 0,{_ass_time(start_s)},{_ass_time(end_s)},Default,,0,0,0,,{text}\n")
+        if not parts:
+            continue
+        text = " ".join(parts) if lang != "ja" else "".join(parts)
+        # Explicitly anchor every cue bottom-center (\an2) inside safe-zone
+        lines.append(f"Dialogue: 0,{_ass_time(start_s)},{_ass_time(end_s)},Default,,0,0,0,,{{\\an2}}{text}\n")
 
     out_ass.write_text("".join(lines), encoding="utf-8")
     return out_ass
