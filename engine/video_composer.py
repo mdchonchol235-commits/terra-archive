@@ -36,45 +36,56 @@ def build_short_overlay_png(
     height: int = 1920,
     lang: str = "en",
 ) -> Path:
-    """Create transparent RGBA overlay containing Top Hook banner & Era/Realm badge."""
+    """Create sleek, non-overflowing transparent RGBA overlay with Era badge & compact wrapped Top Hook."""
+    import textwrap
+
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Era / Realm badge (top pill)
-    badge_text = (era_badge or "TERRA ARCHIVE").strip().upper()[:28]
-    badge_font = _load_overlay_font(30, lang)
+    # Era / Realm badge (sleek compact top pill inside safe area)
+    badge_text = (era_badge or "TERRA ARCHIVE").strip().upper()[:24]
+    badge_font = _load_overlay_font(24, lang)
     b_box = draw.textbbox((0, 0), badge_text, font=badge_font)
-    bw = b_box[2] - b_box[0] + 44
-    bh = b_box[3] - b_box[1] + 24
+    bt_w, bt_h = b_box[2] - b_box[0], b_box[3] - b_box[1]
+    bw = min(width - 140, bt_w + 40)
+    bh = bt_h + 20
     bx = (width - bw) // 2
-    by = 110
+    by = 92
     draw.rounded_rectangle(
         (bx, by, bx + bw, by + bh),
         radius=bh // 2,
-        fill=(6, 13, 20, 210),
-        outline=(212, 175, 55, 235),
-        width=3,
+        fill=(6, 13, 20, 195),
+        outline=(212, 175, 55, 225),
+        width=2,
     )
-    draw.text((bx + 22, by + 9), badge_text, font=badge_font, fill=(212, 175, 55, 255))
+    draw.text(((width - bt_w) // 2 - b_box[0], by + (bh - bt_h) // 2 - b_box[1]), badge_text, font=badge_font, fill=(212, 175, 55, 255))
 
-    # Top Hook Banner
+    # Compact wrapped Top Hook Banner (never clips left/right edges!)
     hook_text = (hook_banner or "").strip()[:48]
     if hook_text:
-        hook_font = _load_overlay_font(46, lang)
-        h_box = draw.textbbox((0, 0), hook_text, font=hook_font)
-        hw = min(width - 80, h_box[2] - h_box[0] + 56)
-        hh = h_box[3] - h_box[1] + 34
+        hook_font = _load_overlay_font(34 if lang not in ("ja", "ko") else 32, lang)
+        wrap_w = 24 if lang not in ("ja", "ko") else 13
+        h_lines = textwrap.wrap(hook_text, width=wrap_w)[:2]
+        line_boxes = [draw.textbbox((0, 0), ln, font=hook_font) for ln in h_lines]
+        max_lw = max((b[2] - b[0]) for b in line_boxes)
+        total_lh = sum((b[3] - b[1]) for b in line_boxes) + max(0, (len(h_lines) - 1) * 10)
+        hw = min(width - 120, max_lw + 48)
+        hh = total_lh + 28
         hx = (width - hw) // 2
-        hy = by + bh + 22
+        hy = by + bh + 18
         draw.rounded_rectangle(
             (hx, hy, hx + hw, hy + hh),
-            radius=16,
-            fill=(6, 13, 20, 200),
-            outline=(0, 229, 255, 210),
+            radius=14,
+            fill=(6, 13, 20, 185),
+            outline=(0, 229, 255, 190),
             width=2,
         )
-        tx = (width - (h_box[2] - h_box[0])) // 2
-        draw.text((tx, hy + 13), hook_text, font=hook_font, fill=(245, 247, 250, 255))
+        cy = hy + 14
+        for ln, bb in zip(h_lines, line_boxes):
+            lw = bb[2] - bb[0]
+            lh = bb[3] - bb[1]
+            draw.text(((width - lw) // 2 - bb[0], cy - bb[1]), ln, font=hook_font, fill=(245, 247, 250, 255))
+            cy += lh + 10
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_png, format="PNG")
