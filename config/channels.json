@@ -34,8 +34,14 @@
         "short_2": "15:00",
         "long": "20:00"
       },
-      "default_hashtags": ["#深海", "#秘境", "#自然ドキュメンタリー", "#野生生物", "#TerraArchive"],
-      "keywords": "深海, マリアナ海溝, 発光生物, 秘境ジャングル, アマゾン, 希少生物, 植物, 自然ドキュメンタリー, Terra Archive",
+      "default_hashtags": [
+        "#深海",
+        "#秘境",
+        "#自然ドキュメンタリー",
+        "#野生生物",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" 深海 マリアナ海溝 深海生物 発光生物 秘境ジャングル アマゾン コンゴ 希少生物 珍獣 古代樹 発光キノコ 食虫植物 自然ドキュメンタリー 地球の謎 科学雑学 4K自然",
       "description": "Terra Archive 日本語へようこそ。マリアナ海溝の深海ミステリー、未踏のジャングル、希少な野生生物、発光キノコや古代樹など、地球に隠された未知の世界をシネマティックなドキュメンタリーでお届けします。"
     },
     "ko": {
@@ -59,8 +65,14 @@
         "short_2": "15:30",
         "long": "20:30"
       },
-      "default_hashtags": ["#심해", "#자연다큐", "#야생동물", "#신비한지구", "#TerraArchive"],
-      "keywords": "심해, 마리아나 해구, 발광 생물, 미지의 정글, 아마존, 희귀 야생동물, 고대 나무, 자연 다큐멘터리, Terra Archive",
+      "default_hashtags": [
+        "#심해",
+        "#자연다큐",
+        "#야생동물",
+        "#신비한지구",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" 심해 \"마리아나 해구\" 심해생물 발광생물 \"미지의 정글\" 아마존 콩고 \"희귀 동물\" 야생동물 \"고대 나무\" \"발광 버섯\" 식충식물 \"자연 다큐멘터리\" 지구미스터리 과학상식 4K자연",
       "description": "Terra Archive 한국어에 오신 것을 환영합니다. 마리아나 해구의 심해 미스터리, 미탐사 정글, 희귀 야생동물, 신비로운 식물까지 지구의 숨겨진 세계를 시네마틱 다큐멘터리로 탐험하세요."
     },
     "de": {
@@ -84,8 +96,14 @@
         "short_2": "14:00",
         "long": "19:30"
       },
-      "default_hashtags": ["#Tiefsee", "#NaturDoku", "#Wildtiere", "#Regenwald", "#TerraArchive"],
-      "keywords": "Tiefsee, Marianengraben, Biolumineszenz, Dschungel, Amazonas, Kongo, seltene Tiere, Naturdokumentation, Terra Archive",
+      "default_hashtags": [
+        "#Tiefsee",
+        "#NaturDoku",
+        "#Wildtiere",
+        "#Regenwald",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" Tiefsee Marianengraben Tiefseewesen Biolumineszenz Regenwald Amazonas Kongo \"seltene Tiere\" Wildtiere \"bizarre Tiere\" Urwald \"leuchtende Pilze\" Fleischfresserpflanzen Naturdokumentation Wissenschaft Naturgeheimnisse",
       "description": "Willkommen bei Terra Archive Deutsch. Kinoreife Naturdokumentationen über die Geheimnisse der Tiefsee, unerforschte Dschungel, bizarre Wildtiere und außergewöhnliche Pflanzen unserer Erde."
     },
     "fr": {
@@ -109,8 +127,14 @@
         "short_2": "14:30",
         "long": "20:00"
       },
-      "default_hashtags": ["#Abysses", "#DocumentaireNature", "#FauneSauvage", "#Jungle", "#TerraArchive"],
-      "keywords": "abysses, fosse des Mariannes, bioluminescence, jungle inexplorée, Amazonie, Congo, faune rare, documentaire nature, Terra Archive",
+      "default_hashtags": [
+        "#Abysses",
+        "#DocumentaireNature",
+        "#FauneSauvage",
+        "#Jungle",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" abysses \"fosse des Mariannes\" \"créatures abyssales\" bioluminescence jungle Amazonie Congo \"animaux rares\" \"faune sauvage\" \"flore extraordinaire\" \"champignons luminescents\" \"documentaire nature\" mystères science",
       "description": "Bienvenue sur Terra Archive Français. Explorez les mondes cachés de la Terre : mystères des abysses, jungles inexplorées, créatures rares et flore extraordinaire en format documentaire cinématographique."
     },
     "pt": {
@@ -134,8 +158,14 @@
         "short_2": "13:30",
         "long": "19:30"
       },
-      "default_hashtags": ["#FundoDoMar", "#Natureza", "#VidaSelvagem", "#Documentario", "#TerraArchive"],
-      "keywords": "fundo do mar, Fossa das Marianas, bioluminescência, Amazônia, Congo, animais raros, plantas extraordinárias, documentário natureza, Terra Archive",
+      "default_hashtags": [
+        "#FundoDoMar",
+        "#Natureza",
+        "#VidaSelvagem",
+        "#Documentario",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" \"fundo do mar\" \"Fossa das Marianas\" \"criaturas abissais\" bioluminescência \"selvas inexploradas\" Amazônia Congo \"animais raros\" \"vida selvagem\" \"árvores antigas\" \"fungos bioluminescentes\" \"documentário natureza\" ciência",
       "description": "Bem-vindo ao Terra Archive Português. Documentários cinematográficos sobre os mistérios do oceano profundo, selvas inexploradas, animais bizarros e plantas extraordinárias da Terra."
     },
     "es": {
@@ -159,8 +189,14 @@
         "short_2": "13:30",
         "long": "19:00"
       },
-      "default_hashtags": ["#MarProfundo", "#Naturaleza", "#VidaSalvaje", "#Documental", "#TerraArchive"],
-      "keywords": "mar profundo, Fosa de las Marianas, bioluminiscencia, selvas inexploradas, Amazonas, Congo, animales raros, flora extraordinaria, Terra Archive",
+      "default_hashtags": [
+        "#MarProfundo",
+        "#Naturaleza",
+        "#VidaSalvaje",
+        "#Documental",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" \"mar profundo\" \"Fosa de las Marianas\" \"criaturas abisales\" bioluminiscencia \"selvas inexploradas\" Amazonas Congo \"animales raros\" \"vida salvaje\" \"flora extraordinaria\" \"hongos luminosos\" \"documental naturaleza\" ciencia",
       "description": "Bienvenido a Terra Archive Español. Documentales cinematográficos sobre los misterios del océano profundo, selvas vírgenes, fauna rara y la flora más extraordinaria del planeta."
     },
     "en": {
@@ -184,8 +220,14 @@
         "short_2": "14:00",
         "long": "19:30"
       },
-      "default_hashtags": ["#DeepSea", "#HiddenRealms", "#Wildlife", "#NatureDocumentary", "#TerraArchive"],
-      "keywords": "deep sea mysteries, Mariana Trench, bioluminescence, unexplored jungles, Amazon, Congo, rare wildlife, glowing fungi, nature documentary, Terra Archive",
+      "default_hashtags": [
+        "#DeepSea",
+        "#HiddenRealms",
+        "#Wildlife",
+        "#NatureDocumentary",
+        "#TerraArchive"
+      ],
+      "keywords": "\"Terra Archive\" \"deep sea\" \"Mariana Trench\" \"deep sea creatures\" bioluminescence \"unexplored jungle\" Amazon Congo \"rare wildlife\" \"bizarre animals\" \"ancient trees\" \"glowing fungi\" \"carnivorous plants\" \"nature documentary\" \"earth mysteries\" science",
       "description": "Welcome to Terra Archive — cinematic documentaries exploring Earth's hidden realms: deep-sea abysses, unexplored jungles, rare wildlife, and extraordinary flora backed by science."
     }
   }
