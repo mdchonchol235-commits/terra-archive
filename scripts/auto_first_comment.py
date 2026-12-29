@@ -51,6 +51,7 @@ def main() -> int:
                     {
                         "facebook_comment_id": cid,
                         "facebook_commented_at": datetime.now(timezone.utc).isoformat(),
+                        "pending_comment_text": "",
                     },
                 )
                 posted += 1
