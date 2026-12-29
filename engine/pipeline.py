@@ -79,6 +79,7 @@ def run_batch(
         row_result: Dict[str, Any] = {
             "lang": lang,
             "publish_at": publish_at,
+            "duration_sec": 0.0,
             "yt_ok": False,
             "fb_ok": False,
             "yt_url": "",
@@ -89,6 +90,7 @@ def run_batch(
             voice_mp3, scene_durs, words = synthesize_scene_voices(
                 loc["scenes"], lang=lang, work_dir=lang_work, video_type=video_type
             )
+            row_result["duration_sec"] = round(sum(scene_durs), 2)
             ass_path = lang_work / f"subs_{lang}.ass"
             build_gold_karaoke_ass(words, ass_path, width=width, height=height, lang=lang)
 
