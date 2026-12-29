@@ -1,13 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "805c253591e34e323a26bebb",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
-      "headline": "猛毒の海底湖",
-      "language": "ja",
-      "created_at": "2026-12-27T20:32:22.787736+00:00"
-    },
-    {
       "bg_hash": "baf5ac645f423faebe533873",
       "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
       "headline": "치명적인 바다 호수",
@@ -174,6 +167,48 @@
       "headline": "VAMPIRO DE LAS PROFUNDIDADES",
       "language": "es",
       "created_at": "2026-12-28T20:43:56.301280+00:00"
+    },
+    {
+      "bg_hash": "a459291afae4353edd9afc9e",
+      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
+      "headline": "消えるカエル",
+      "language": "ja",
+      "created_at": "2026-12-29T01:32:48.993586+00:00"
+    },
+    {
+      "bg_hash": "84f5d63f19871bd05f5238be",
+      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
+      "headline": "완벽한 투명 개구리",
+      "language": "ko",
+      "created_at": "2026-12-29T01:35:15.352129+00:00"
+    },
+    {
+      "bg_hash": "3ab7d110d7884e3302829574",
+      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
+      "headline": "UNSICHTBARER FROSCH",
+      "language": "de",
+      "created_at": "2026-12-29T01:37:56.394190+00:00"
+    },
+    {
+      "bg_hash": "d0391b6327a70e2b9450ea58",
+      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
+      "headline": "GRENOUILLE INVISIBLE",
+      "language": "fr",
+      "created_at": "2026-12-29T01:40:06.667844+00:00"
+    },
+    {
+      "bg_hash": "5badea676805b7151c056d54",
+      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
+      "headline": "RANA INVISIBLE",
+      "language": "es",
+      "created_at": "2026-12-29T01:44:09.610759+00:00"
+    },
+    {
+      "bg_hash": "b6d730a4be7c203fb783b91b",
+      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
+      "headline": "INVISIBLE FROG",
+      "language": "en",
+      "created_at": "2026-12-29T01:48:12.318150+00:00"
     }
   ]
 }
