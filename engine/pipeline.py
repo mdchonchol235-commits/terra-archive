@@ -13,7 +13,7 @@ from engine.config import (
     VIDEO_SPECS,
     compute_next_publish_time,
 )
-from engine.db import insert_video, record_pipeline_run
+from engine.db import find_existing_upload, insert_video, record_pipeline_run
 from engine.media_fetcher import fetch_scene_image
 from engine.publisher import (
     send_batch_summary_report,
@@ -128,42 +128,60 @@ def run_batch(
             fb_url = None
 
             if not dry_run:
-                try:
-                    yt_res = upload_to_youtube(
-                        lang=lang,
-                        video_path=video_mp4,
-                        title=loc["title"],
-                        description=loc["description"],
-                        tags=loc["tags"],
-                        publish_at_utc=publish_at,
-                        thumbnail_path=thumb_path,
-                        video_type=video_type,
-                    )
-                    yt_id = yt_res["video_id"]
-                    yt_url = yt_res["url"]
+                existing = find_existing_upload(topic["topic_key"], lang, batch_slot, hours_back=24)
+                if existing and existing.get("youtube_video_id"):
+                    yt_id = existing["youtube_video_id"]
+                    yt_url = existing.get("youtube_url") or ""
                     row_result["yt_ok"] = True
                     row_result["yt_url"] = yt_url
-                except Exception as exc:
-                    print(f"[pipeline] YT upload error ({lang}): {exc}")
-                    send_telegram_error(f"YouTube upload ({lang} / {batch_slot})", exc)
+                    print(f"[pipeline] Skipping duplicate YT upload ({lang} / {batch_slot}): {yt_id}")
+                else:
+                    try:
+                        yt_res = upload_to_youtube(
+                            lang=lang,
+                            video_path=video_mp4,
+                            title=loc["title"],
+                            description=loc["description"],
+                            tags=loc["tags"],
+                            publish_at_utc=publish_at,
+                            thumbnail_path=thumb_path,
+                            video_type=video_type,
+                        )
+                        yt_id = yt_res["video_id"]
+                        yt_url = yt_res["url"]
+                        row_result["yt_ok"] = True
+                        row_result["yt_url"] = yt_url
+                    except Exception as exc:
+                        print(f"[pipeline] YT upload error ({lang}): {exc}")
+                        send_telegram_error(f"YouTube upload ({lang} / {batch_slot})", exc)
 
-                try:
-                    fb_res = upload_to_facebook(
-                        lang=lang,
-                        video_path=video_mp4,
-                        caption=loc["fb_caption"],
-                        title=loc["title"],
-                        publish_at_utc=publish_at,
-                        thumbnail_path=thumb_path,
-                        video_type=video_type,
-                    )
-                    fb_id = fb_res["video_id"]
-                    fb_url = fb_res["url"]
+                if existing and existing.get("facebook_video_id"):
+                    fb_id = existing["facebook_video_id"]
+                    fb_url = existing.get("facebook_url") or ""
                     row_result["fb_ok"] = True
                     row_result["fb_url"] = fb_url
-                except Exception as exc:
-                    print(f"[pipeline] FB upload error ({lang}): {exc}")
-                    send_telegram_error(f"Facebook upload ({lang} / {batch_slot})", exc)
+                    print(f"[pipeline] Skipping duplicate FB upload ({lang} / {batch_slot}): {fb_id}")
+                else:
+                    try:
+                        fb_res = upload_to_facebook(
+                            lang=lang,
+                            video_path=video_mp4,
+                            caption=loc["fb_caption"],
+                            title=loc["title"],
+                            publish_at_utc=publish_at,
+                            thumbnail_path=thumb_path,
+                            video_type=video_type,
+                        )
+                        fb_id = fb_res["video_id"]
+                        fb_url = fb_res["url"]
+                        row_result["fb_ok"] = True
+                        row_result["fb_url"] = fb_url
+                    except Exception as exc:
+                        print(f"[pipeline] FB upload error ({lang}): {exc}")
+                        send_telegram_error(f"Facebook upload ({lang} / {batch_slot})", exc)
+                if existing and (existing.get("youtube_video_id") or existing.get("facebook_video_id")):
+                    results.append(row_result)
+                    continue
             else:
                 row_result["yt_ok"] = True
                 row_result["fb_ok"] = True
