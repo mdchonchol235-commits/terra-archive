@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS public.videos (
     facebook_publish_at TIMESTAMPTZ,
     facebook_comment_id TEXT,
     facebook_commented_at TIMESTAMPTZ,
+    pending_comment_text TEXT NOT NULL DEFAULT '',
     thumbnail_hash TEXT,
     thumbnail_prompt TEXT,
     error_message TEXT,
