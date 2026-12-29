@@ -62,8 +62,101 @@ def _strip_accents(text: str) -> str:
     return "".join(ch for ch in nfkd if not unicodedata.combining(ch)).lower()
 
 
-def _dedupe_hashtags(tags: List[str], limit: int = 5) -> List[str]:
-    """Deduplicate hashtags accent-insensitively and strip #Shorts."""
+SPAM_HASHTAGS = {
+    "shorts",
+    "short",
+    "youtubeshorts",
+    "youtube",
+    "reels",
+    "reel",
+    "facebookreels",
+    "fyp",
+    "foryou",
+    "foryoupage",
+    "viral",
+    "trending",
+    "explore",
+    "explorepage",
+    "subscribe",
+    "follow",
+    "like",
+    "share",
+    "video",
+    "videos",
+    "newvideo",
+    "mustwatch",
+    "amazing",
+    "wow",
+    "cool",
+    "interesting",
+    "fact",
+    "facts",
+}
+
+NATIVE_FALLBACK_COMMENTS: Dict[str, str] = {
+    "en": "Which hidden detail surprised you the most? Tell us below!",
+    "es": "¿Qué detalle oculto te sorprendió más? Cuéntanos abajo.",
+    "de": "Welches verborgene Detail hat dich am meisten überrascht? Schreib es in die Kommentare!",
+    "fr": "Quel détail caché vous a le plus surpris ? Dites-le-nous en commentaire !",
+    "pt": "Qual detalhe oculto mais te surpreendeu? Conte aqui nos comentários!",
+    "ja": "一番驚いた秘密はどれでしたか？ぜひコメントで教えてください！",
+    "ko": "가장 놀라웠던 숨겨진 사실은 무엇인가요? 댓글로 알려주세요!",
+}
+
+REGION_STYLE_GUIDE: Dict[str, str] = {
+    "en": "United States / global English documentary phrasing",
+    "es": "Mexican / neutral Latin American Spanish phrasing",
+    "de": "Germany (Hochdeutsch) documentary phrasing",
+    "fr": "France metropolitan French documentary phrasing",
+    "pt": "Brazilian Portuguese documentary phrasing",
+    "ja": "Japan natural documentary Japanese phrasing (NHK/National Geographic tone)",
+    "ko": "South Korea natural documentary Korean phrasing",
+}
+
+_FILLER_OPENING_RE = re.compile(
+    r"^(?:"
+    r"welcome(?:\s+back)?\s+to\s+[^.!?]+[.!?]\s*"
+    r"|hello(?:\s+everyone|\s+guys|\s+viewers)?[,!.]?\s*"
+    r"|hi(?:\s+everyone|\s+there)?[,!.]?\s*"
+    r"|hey(?:\s+guys|\s+everyone)?[,!.]?\s*"
+    r"|in\s+this\s+(?:video|short|episode|documentary)[,:]?\s*"
+    r"|today[,]?\s+we(?:'re|\s+are|\s+will|\s+shall)\s+(?:going\s+to\s+)?(?:explore|look\s+at|dive\s+into|talk\s+about)[^.!?]*[.!?]\s*"
+    r"|have\s+you\s+ever\s+wondered\s+"
+    r")",
+    re.IGNORECASE,
+)
+
+
+def _strip_filler_opening(text: str) -> str:
+    """Remove slow greetings or filler intros so the first 2-3s open on the hook."""
+    cleaned = (text or "").strip()
+    for _ in range(2):
+        nxt = _FILLER_OPENING_RE.sub("", cleaned).strip()
+        if nxt == cleaned:
+            break
+        cleaned = nxt
+    if cleaned and cleaned[0].islower():
+        cleaned = cleaned[0].upper() + cleaned[1:]
+    return cleaned or (text or "").strip()
+
+
+def _is_script_compatible_hashtag(tag_body: str, lang: str) -> bool:
+    """Reject obvious foreign-script mismatches (e.g., Hangul in Japanese, Kana in Korean)."""
+    if tag_body.lower() == "terraarchive":
+        return True
+    has_kana = bool(re.search(r"[\u3040-\u30ff]", tag_body))
+    has_hangul = bool(re.search(r"[\uac00-\ud7af\u1100-\u11ff]", tag_body))
+    has_cjk = bool(re.search(r"[\u4e00-\u9fff]", tag_body))
+    if lang == "ja":
+        return not has_hangul
+    if lang == "ko":
+        return not has_kana
+    # For Latin-script languages (en, es, de, fr, pt), reject CJK/Kana/Hangul hashtags
+    return not (has_kana or has_hangul or has_cjk)
+
+
+def _dedupe_hashtags(tags: List[str], limit: int = 5, lang: str = "en") -> List[str]:
+    """Deduplicate hashtags accent-insensitively, strip spam/platform tags, and block foreign-script tags."""
     seen = set()
     result: List[str] = []
     for raw in tags:
@@ -74,8 +167,11 @@ def _dedupe_hashtags(tags: List[str], limit: int = 5) -> List[str]:
             t = "#" + t.lstrip("#")
         t = re.sub(r"\s+", "", t)
         t = re.sub(r"[<>]", "", t)
-        norm = _strip_accents(t.lstrip("#"))
-        if not norm or norm in ("shorts", "short", "youtubeshorts", "reels"):
+        body = t.lstrip("#")
+        norm = _strip_accents(body)
+        if not norm or len(norm) < 2 or norm in SPAM_HASHTAGS:
+            continue
+        if not _is_script_compatible_hashtag(body, lang):
             continue
         if norm in seen:
             continue
@@ -106,15 +202,15 @@ def sanitize_youtube_metadata(
 
 
 def format_facebook_caption(title: str, paragraph: str, hashtags: List[str], lang: str) -> str:
-    """Strictly 3 parts: 1-line title (no #) + 2-3 line paragraph + 4-5 unique hashtags at bottom."""
+    """Strictly 3 parts: 1-line title (no #) + 2-3 line paragraph + 3-5 relevant native hashtags at bottom."""
     ch = get_channel(lang)
     line_title = _strip_angle_brackets(title).replace("#", "").replace("\n", " ").strip()[:120]
     para = _strip_angle_brackets(paragraph).replace("#", "").strip()
     para_lines = [ln.strip() for ln in para.splitlines() if ln.strip()]
     para_clean = " ".join(para_lines)[:420]
-    merged_tags = _dedupe_hashtags(list(hashtags) + ch.get("default_hashtags", []), limit=5)
-    if len(merged_tags) < 4:
-        merged_tags = _dedupe_hashtags(merged_tags + ["#TerraArchive", "#NatureDocumentary", "#HiddenRealms", "#EarthScience"], limit=5)
+    merged_tags = _dedupe_hashtags(list(hashtags) + ch.get("default_hashtags", []), limit=5, lang=lang)
+    if len(merged_tags) < 3:
+        merged_tags = _dedupe_hashtags(merged_tags + ch.get("default_hashtags", []) + ["#TerraArchive"], limit=5, lang=lang)
     return f"{line_title}\n\n{para_clean}\n\n{' '.join(merged_tags)}"
 
 
@@ -236,20 +332,24 @@ def generate_master_script(topic: Dict[str, str], video_type: str) -> Dict[str, 
             f"Rules:\n"
             f"- Strict spoken word count: {min_words} to {max_words} words total (target ~55 seconds).\n"
             f"- Exactly {target_scenes} visual scenes.\n"
-            f"- Opening hook in the first sentence.\n"
+            f"- FIRST 2-3 SECONDS HOOK (Scene 0): Open IMMEDIATELY with a sharp curiosity gap, startling visual contrast, "
+            f"or concrete scientific claim (under 14 words). NO greetings, NO 'Welcome to', NO 'In this video', NO 'Today we', NO filler intros.\n"
             f"- Real scientific facts, zero myths, zero background music cues.\n"
+            f"- Thumbnail prompt MUST specify: ONE bold focal subject centered or rule-of-thirds, dramatic rim lighting, "
+            f"strong figure-ground separation, deep blurred dark background, minimal clutter, mobile-legible contrast, NO text/watermarks/logos.\n"
+            f"- Hashtags: 3-5 topic-specific hashtags ONLY (no #fyp, #viral, #trending, #shorts, #reels).\n"
             f"Return valid JSON:\n"
             f"{{\n"
-            f'  "hook_banner": "3-5 word dramatic hook",\n'
-            f'  "era_badge": "REALM OR DEPTH BADGE (e.g. 10,900M ABYSS)",\n'
-            f'  "thumbnail_headline": "2-4 WORD BOLD HEADLINE",\n'
-            f'  "thumbnail_prompt": "Ultra-photorealistic cinematic documentary keyframe, no text, no watermark, no logos",\n'
+            f'  "hook_banner": "2-4 word ultra-concise hook (max 28 chars)",\n'
+            f'  "era_badge": "SHORT REALM/DEPTH BADGE (max 16 chars, e.g. 10,900M ABYSS)",\n'
+            f'  "thumbnail_headline": "2-4 WORD PUNCHY HEADLINE",\n'
+            f'  "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of ONE bold focal subject, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",\n'
             f'  "sfx_mood": "ocean|rain|wind|space",\n'
-            f'  "title": "Engaging English title under 80 chars",\n'
-            f'  "description": "Concise 2-3 sentence documentary description",\n'
+            f'  "title": "Curiosity-driven English title under 75 chars (no clickbait lies)",\n'
+            f'  "description": "Concise 2-3 sentence documentary description with natural search keywords",\n'
             f'  "fb_paragraph": "Compelling 2-3 line summary paragraph without hashtags",\n'
             f'  "tags": ["10-15 SEO tags without #"],\n'
-            f'  "hashtags": ["5 unique hashtags"],\n'
+            f'  "hashtags": ["3-5 unique topic-relevant hashtags"],\n'
             f'  "first_comment": "Engaging viewer question without any URL",\n'
             f'  "scenes": [\n'
             f'    {{"narration": "one crisp sentence", "visual_prompt": "photorealistic cinematic scene prompt, no text, no logo"}}\n'
@@ -258,6 +358,8 @@ def generate_master_script(topic: Dict[str, str], video_type: str) -> Dict[str, 
         )
         data = _parse_json_safe(_call_gemini(prompt, json_mode=True, max_output_tokens=4096))
         scenes = data.get("scenes", [])
+        if scenes and isinstance(scenes[0], dict):
+            scenes[0]["narration"] = _strip_filler_opening(scenes[0].get("narration", ""))
         full_text = " ".join(s.get("narration", "") for s in scenes)
         data["full_narration"] = full_text
         data["word_count"] = _count_words(full_text)
@@ -272,18 +374,22 @@ def generate_master_script(topic: Dict[str, str], video_type: str) -> Dict[str, 
     outline_prompt = (
         f"Plan a cinematic, science-backed documentary for 'Terra Archive' ({video_type}, target {min_words}-{max_words} words).\n"
         f"Topic: {topic['topic_title']} (Realm: {topic['realm']})\n"
+        f"Rules:\n"
+        f"- Chapter 1 must open immediately with a sharp curiosity gap or concrete claim (no greetings/filler).\n"
+        f"- Thumbnail prompt MUST emphasize ONE bold focal subject, strong figure-ground separation, dramatic rim lighting, shallow depth of field, zero clutter, NO text/watermarks/logos.\n"
+        f"- Hashtags: 3-5 relevant documentary hashtags ONLY (no #fyp, #viral, #trending, #shorts, #reels).\n"
         f"Return valid JSON:\n"
         f"{{\n"
-        f'  "hook_banner": "3-5 word dramatic hook",\n'
-        f'  "era_badge": "REALM OR DEPTH BADGE",\n'
-        f'  "thumbnail_headline": "2-4 WORD BOLD HEADLINE",\n'
-        f'  "thumbnail_prompt": "Ultra-photorealistic cinematic documentary scene, no text, no watermark",\n'
+        f'  "hook_banner": "2-4 word ultra-concise hook (max 28 chars)",\n'
+        f'  "era_badge": "SHORT REALM/DEPTH BADGE (max 16 chars)",\n'
+        f'  "thumbnail_headline": "2-4 WORD PUNCHY HEADLINE",\n'
+        f'  "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of ONE bold focal subject, strong figure-ground separation, dramatic rim lighting, deep blurred background, no text, no watermark, no logos",\n'
         f'  "sfx_mood": "ocean|rain|wind|space",\n'
-        f'  "title": "Compelling English title under 85 chars",\n'
+        f'  "title": "Curiosity-driven English title under 80 chars",\n'
         f'  "description": "Rich documentary description with summary",\n'
         f'  "fb_paragraph": "Compelling 2-3 line summary paragraph without hashtags",\n'
         f'  "tags": ["12-16 SEO tags without #"],\n'
-        f'  "hashtags": ["5 unique hashtags"],\n'
+        f'  "hashtags": ["3-5 unique topic-relevant hashtags"],\n'
         f'  "first_comment": "Engaging viewer question without any URL",\n'
         f'  "chapters": ["{chapter_count} compelling chapter titles"]\n'
         f"}}"
@@ -292,8 +398,10 @@ def generate_master_script(topic: Dict[str, str], video_type: str) -> Dict[str, 
     chapters = meta.get("chapters") or [f"Chapter {i+1}: Hidden World" for i in range(chapter_count)]
 
     narrations: List[str] = []
-    for ch_title in chapters[:chapter_count]:
+    for ch_idx, ch_title in enumerate(chapters[:chapter_count]):
         narr = _expand_chapter(topic["topic_title"], topic["realm"], ch_title, words_per_chapter, video_type)
+        if ch_idx == 0:
+            narr = _strip_filler_opening(narr)
         narrations.append(narr)
 
     full_text = "\n\n".join(narrations)
@@ -376,9 +484,17 @@ def localize_script(master: Dict[str, Any], lang: str) -> Dict[str, Any]:
 
     ch = get_channel(lang)
     lang_name = ch["language_name"]
+    region_style = REGION_STYLE_GUIDE.get(lang, lang_name)
     meta_prompt = (
         f"Localize the following nature documentary metadata into natural, native {lang_name} ({ch['native_name']}).\n"
-        f"Brand: {ch['name']}. Keep scientific terms accurate.\n"
+        f"Target region phrasing: {region_style}. Brand: {ch['name']}. Keep scientific terms accurate.\n"
+        f"Strict rules:\n"
+        f"- Title, description, and hashtags must read natively in {lang_name} (NO mismatched foreign words/hashtags).\n"
+        f"- Generate 3-5 relevant topic-specific hashtags in {lang_name} ONLY (NO #fyp, #viral, #trending, #shorts, #reels).\n"
+        f"- hook_banner: 2-4 concise high-impact words (max 28 chars, or max 14 chars for ja/ko).\n"
+        f"- era_badge: ultra-short realm/depth badge (max 16 chars, or max 10 chars for ja/ko).\n"
+        f"- thumbnail_headline: 2-4 punchy mobile-legible words in {lang_name}.\n"
+        f"- No URLs in first_comment.\n"
         f"Input JSON:\n"
         + json.dumps(
             {
@@ -394,9 +510,7 @@ def localize_script(master: Dict[str, Any], lang: str) -> Dict[str, Any]:
             },
             ensure_ascii=False,
         )
-        + "\nReturn valid JSON with the exact same keys in "
-        + lang_name
-        + ". No URLs in first_comment. Keep thumbnail_headline to 2-4 punchy words."
+        + f"\nReturn valid JSON with the exact same keys in {lang_name}."
     )
     localized = _parse_json_safe(_call_gemini(meta_prompt, json_mode=True, max_output_tokens=2048))
 
@@ -435,23 +549,29 @@ def localize_script(master: Dict[str, Any], lang: str) -> Dict[str, Any]:
     full_narration = " ".join(s["narration"] for s in scenes_out)
     first_comment = re.sub(r"https?://\S+", "", str(localized.get("first_comment", ""))).strip()
     if not first_comment:
-        first_comment = "What discovery surprised you the most? Share your thoughts below!"
+        first_comment = NATIVE_FALLBACK_COMMENTS.get(lang, NATIVE_FALLBACK_COMMENTS["en"])
+
+    clean_hashtags = _dedupe_hashtags(
+        list(localized.get("hashtags", [])) + ch.get("default_hashtags", []),
+        limit=5,
+        lang=lang,
+    )
 
     return {
         "language": lang,
         "topic": master["topic"],
         "video_type": master["video_type"],
-        "hook_banner": str(localized.get("hook_banner", master.get("hook_banner", ""))),
-        "era_badge": str(localized.get("era_badge", master.get("era_badge", ""))),
-        "thumbnail_headline": str(localized.get("thumbnail_headline", master.get("thumbnail_headline", ""))),
+        "hook_banner": str(localized.get("hook_banner", master.get("hook_banner", ""))).strip(),
+        "era_badge": str(localized.get("era_badge", master.get("era_badge", ""))).strip(),
+        "thumbnail_headline": str(localized.get("thumbnail_headline", master.get("thumbnail_headline", ""))).strip(),
         "thumbnail_prompt": master.get("thumbnail_prompt", ""),
         "sfx_mood": master.get("sfx_mood", "ocean"),
         "title": title,
         "description": desc,
         "tags": tags,
-        "hashtags": _dedupe_hashtags(list(localized.get("hashtags", [])), limit=5),
+        "hashtags": clean_hashtags,
         "fb_caption": format_facebook_caption(
-            title, str(localized.get("fb_paragraph", desc)), list(localized.get("hashtags", [])), lang
+            title, str(localized.get("fb_paragraph", desc)), clean_hashtags, lang
         ),
         "first_comment": first_comment,
         "scenes": scenes_out,
