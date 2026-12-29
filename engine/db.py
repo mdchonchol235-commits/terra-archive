@@ -182,13 +182,51 @@ def get_uncommented_fb_videos(hours_back: int = 48) -> List[Dict[str, Any]]:
     return rows
 
 
+def find_existing_upload(
+    topic_key: str,
+    language: str,
+    batch_slot: str,
+    hours_back: int = 24,
+) -> Optional[Dict[str, Any]]:
+    """Return an existing scheduled/uploaded video for (topic_key, language, batch_slot) to prevent duplicates."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours_back)).isoformat()
+    sb = _get_supabase()
+    if sb:
+        try:
+            res = (
+                sb.table("videos")
+                .select("id,youtube_video_id,youtube_url,facebook_video_id,facebook_url,status")
+                .eq("topic_key", topic_key)
+                .eq("language", language)
+                .eq("batch_slot", batch_slot)
+                .gte("created_at", cutoff)
+                .limit(1)
+                .execute()
+            )
+            if res.data:
+                return res.data[0]
+        except Exception as exc:
+            print(f"[db] Supabase find_existing_upload warning: {exc}")
+    local = _read_local_db()
+    for row in reversed(local.get("videos", [])):
+        if (
+            row.get("topic_key") == topic_key
+            and row.get("language") == language
+            and row.get("batch_slot") == batch_slot
+            and row.get("created_at", "") >= cutoff
+            and (row.get("youtube_video_id") or row.get("facebook_video_id"))
+        ):
+            return row
+    return None
+
+
 def cleanup_old_local_comment_records(hours: int = 72) -> int:
     """Prune stale temporary comment markers older than 72 hours."""
     cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
     local = _read_local_db()
     removed = 0
     for row in local.get("videos", []):
-        if row.get("facebook_commented_at") and row.get("created_at", "") < cutoff:
+        if row.get("created_at", "") < cutoff and "pending_comment_text" in row:
             row.pop("pending_comment_text", None)
             removed += 1
     if removed:
