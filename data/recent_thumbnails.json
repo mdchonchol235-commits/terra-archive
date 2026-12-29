@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "c09454da61d556b574fb8280",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "불사신 물곰",
-      "language": "ko",
-      "created_at": "2026-12-28T01:35:23.595231+00:00"
-    },
-    {
-      "bg_hash": "2d1bf9719069e484e80f3ebd",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "UNAUFHALTSAMES BÄRENTIERCHEN",
-      "language": "de",
-      "created_at": "2026-12-28T01:37:36.323923+00:00"
-    },
-    {
-      "bg_hash": "79a2bf9950efd31cdba20db2",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "OURSON D'EAU INARRÊTABLE",
-      "language": "fr",
-      "created_at": "2026-12-28T01:39:40.991675+00:00"
-    },
-    {
-      "bg_hash": "158bc35e7968215a86ac5a13",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "URSO DÁGUA IMPARÁVEL",
-      "language": "pt",
-      "created_at": "2026-12-28T01:42:46.854399+00:00"
-    },
-    {
-      "bg_hash": "2b68c42460cf55a04f45428c",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "OSO DE AGUA IMPARABLE",
-      "language": "es",
-      "created_at": "2026-12-28T01:44:51.223614+00:00"
-    },
-    {
-      "bg_hash": "a0c1d5c07795cdc237a4c383",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "UNSTOPPABLE WATER BEAR",
-      "language": "en",
-      "created_at": "2026-12-28T01:49:16.250703+00:00"
-    },
-    {
-      "bg_hash": "a699b4a8afea0a053e38e274",
-      "prompt": "Ultra-photorealistic cinematic documentary scene of a glowing pink axolotl underwater in a dark, clear Mexican lake, dramatic cinematic lighting, macro photography, 8k resolution, no text, no watermark",
-      "headline": "奇跡の不死身サラマンダー",
-      "language": "ja",
-      "created_at": "2026-12-28T04:35:33.666497+00:00"
-    },
-    {
       "bg_hash": "535e00ca821ad7fdfd6f7ac4",
       "prompt": "Ultra-photorealistic cinematic documentary scene of a glowing pink axolotl underwater in a dark, clear Mexican lake, dramatic cinematic lighting, macro photography, 8k resolution, no text, no watermark",
       "headline": "불멸의 도롱뇽",
@@ -209,6 +160,55 @@
       "headline": "LA WEB DE LOS",
       "language": "es",
       "created_at": "2026-12-29T05:30:14.361403+00:00"
+    },
+    {
+      "bg_hash": "a3017420d152194f82ff0673",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "闇夜の触覚ハンター",
+      "language": "ja",
+      "created_at": "2026-12-29T20:33:06.068541+00:00"
+    },
+    {
+      "bg_hash": "c877ad898c355b09ec43eca0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "눈먼 초고속 사냥꾼",
+      "language": "ko",
+      "created_at": "2026-12-29T20:35:48.849396+00:00"
+    },
+    {
+      "bg_hash": "d2a0632236e2546e68694beb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "BLINDE BLITZGESCHWINDIGKEIT",
+      "language": "de",
+      "created_at": "2026-12-29T20:38:33.071693+00:00"
+    },
+    {
+      "bg_hash": "d2a0632236e2546e68694beb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "UN CHASSEUR AVEUGLE ET",
+      "language": "fr",
+      "created_at": "2026-12-29T20:41:40.625103+00:00"
+    },
+    {
+      "bg_hash": "d2a0632236e2546e68694beb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "CAÇADOR CEGO E VELOZ",
+      "language": "pt",
+      "created_at": "2026-12-29T20:45:53.103120+00:00"
+    },
+    {
+      "bg_hash": "d2a0632236e2546e68694beb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "CAZADOR CIEGO",
+      "language": "es",
+      "created_at": "2026-12-29T20:48:49.463625+00:00"
+    },
+    {
+      "bg_hash": "d2a0632236e2546e68694beb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
+      "headline": "BLIND SPEED HUNTER",
+      "language": "en",
+      "created_at": "2026-12-29T20:53:48.715308+00:00"
     }
   ]
 }
