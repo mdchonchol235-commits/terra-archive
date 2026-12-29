@@ -54,28 +54,39 @@ def generate_cf_flux_image(prompt: str, out_path: Path, width: int = 1024, heigh
         f"no text, no words, no watermark, no logos, no borders"
     )
     payload = {"prompt": safe_prompt, "steps": CF_IMAGE_STEPS}
-    try:
-        resp = requests.post(url, headers=headers, json=payload, timeout=75)
-        resp.raise_for_status()
-        ctype = resp.headers.get("Content-Type", "")
-        raw_bytes: Optional[bytes] = None
-        if "image/" in ctype:
-            raw_bytes = resp.content
-        else:
-            data = resp.json()
-            b64 = data.get("result", {}).get("image")
-            if b64:
-                raw_bytes = base64.b64decode(b64)
-        if not raw_bytes:
-            return None
-        img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
-        img = _cover_resize(img, width, height)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
-        img.save(out_path, format="JPEG", quality=92)
-        return out_path
-    except Exception as exc:
-        print(f"[media] Cloudflare Flux warning: {exc}")
-        return None
+    import time as _time
+
+    for attempt in range(3):
+        try:
+            resp = requests.post(url, headers=headers, json=payload, timeout=75)
+            if resp.status_code == 429:
+                wait_s = 2.5 * (attempt + 1)
+                print(f"[media] Cloudflare Flux 429 rate-limit; backing off {wait_s:.1f}s (attempt {attempt + 1}/3)")
+                _time.sleep(wait_s)
+                continue
+            resp.raise_for_status()
+            ctype = resp.headers.get("Content-Type", "")
+            raw_bytes: Optional[bytes] = None
+            if "image/" in ctype:
+                raw_bytes = resp.content
+            else:
+                data = resp.json()
+                b64 = data.get("result", {}).get("image")
+                if b64:
+                    raw_bytes = base64.b64decode(b64)
+            if not raw_bytes:
+                return None
+            img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+            img = _cover_resize(img, width, height)
+            out_path.parent.mkdir(parents=True, exist_ok=True)
+            img.save(out_path, format="JPEG", quality=92)
+            _time.sleep(0.8)  # gentle pacing to avoid 429 bursts
+            return out_path
+        except Exception as exc:
+            print(f"[media] Cloudflare Flux warning (attempt {attempt + 1}/3): {exc}")
+            if attempt < 2:
+                _time.sleep(2.0 * (attempt + 1))
+    return None
 
 
 def fetch_pixabay_photo(query: str, out_path: Path, width: int = 1024, height: int = 576) -> Optional[Path]:
