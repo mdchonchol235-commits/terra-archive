@@ -60,16 +60,30 @@ def _clamp_rate(rate_str: str) -> str:
     return f"{val:+d}%"
 
 
+BACKUP_VOICES: Dict[str, List[str]] = {
+    "en": ["en-US-AndrewMultilingualNeural", "en-US-ChristopherNeural", "en-US-GuyNeural", "en-US-BrianNeural"],
+    "es": ["es-MX-JorgeNeural", "es-ES-AlvaroNeural", "es-US-AlonsoNeural"],
+    "de": ["de-DE-ConradNeural", "de-DE-KillianNeural", "de-AT-JonasNeural"],
+    "fr": ["fr-FR-HenriNeural", "fr-FR-RemyMultilingualNeural", "fr-CA-AntoineNeural"],
+    "pt": ["pt-BR-AntonioNeural", "pt-PT-DuarteNeural", "pt-BR-FabioNeural"],
+    "ja": ["ja-JP-KeitaNeural", "ja-JP-NanamiNeural"],
+    "ko": ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural"],
+}
+
+
 def synthesize_scene_voices(
     scenes: List[Dict[str, str]],
     lang: str,
     work_dir: Path,
     video_type: str = "short",
 ) -> Tuple[Path, List[float], List[Dict]]:
-    """Synthesize per-scene MP3s, concatenate, adjust Short >80s to 75s via light atempo."""
+    """Synthesize per-scene MP3s with backoff retries & backup voices (fixes edge-tts 1006 drops)."""
+    import time as _time
+
     ch = get_channel(lang)
-    voice = ch["voice"]
+    primary_voice = ch["voice"]
     rate = _clamp_rate(ch.get("voice_rate", "+0%"))
+    voice_pool = [primary_voice] + [v for v in BACKUP_VOICES.get(lang, []) if v != primary_voice]
     work_dir.mkdir(parents=True, exist_ok=True)
 
     scene_files: List[Path] = []
@@ -82,11 +96,22 @@ def synthesize_scene_voices(
         if not txt:
             continue
         mp3_path = work_dir / f"scene_{idx:03d}.mp3"
-        try:
-            words = asyncio.run(_synthesize_async(txt, voice, rate, mp3_path))
-        except Exception as exc:
-            print(f"[tts] Retry scene {idx} ({lang}): {exc}")
-            words = asyncio.run(_synthesize_async(txt, voice, "+0%", mp3_path))
+        words: List[Dict] = []
+        last_exc: Exception | None = None
+        for attempt in range(4):
+            chosen_voice = voice_pool[min(attempt, len(voice_pool) - 1)]
+            chosen_rate = rate if attempt == 0 else "+0%"
+            try:
+                words = asyncio.run(_synthesize_async(txt, chosen_voice, chosen_rate, mp3_path))
+                if mp3_path.exists() and mp3_path.stat().st_size > 200:
+                    last_exc = None
+                    break
+            except Exception as exc:
+                last_exc = exc
+                print(f"[tts] Retry {attempt + 1}/4 scene {idx} ({lang}, {chosen_voice}): {exc}")
+                _time.sleep(1.5 * (attempt + 1))
+        if last_exc is not None:
+            raise last_exc
         dur = probe_duration(mp3_path)
         if dur <= 0.1:
             dur = max(2.0, len(txt.split()) * 0.42)
