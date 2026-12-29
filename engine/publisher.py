@@ -298,6 +298,23 @@ def send_telegram_error(context: str, error: Exception | str) -> bool:
     return send_telegram_message(msg)
 
 
+TELEGRAM_DISPLAY_ORDER = ["en", "es", "de", "fr", "pt", "ja", "ko"]
+
+
+def _format_batch_label(batch_slot: str, video_type: str, avg_duration_sec: float) -> str:
+    if batch_slot == "short_1":
+        return f"Short #1 ({avg_duration_sec:.1f}s)" if avg_duration_sec > 0 else "Short #1"
+    if batch_slot == "short_2":
+        return f"Short #2 ({avg_duration_sec:.1f}s)" if avg_duration_sec > 0 else "Short #2"
+    if video_type == "deep_dive" or batch_slot == "deep_dive":
+        mins = avg_duration_sec / 60.0 if avg_duration_sec > 0 else 0.0
+        return f"Deep Dive 30-40m ({mins:.1f}m)" if mins > 0 else "Deep Dive 30-40m"
+    if video_type == "medium" or batch_slot == "medium":
+        mins = avg_duration_sec / 60.0 if avg_duration_sec > 0 else 0.0
+        return f"Long 8-12m ({mins:.1f}m)" if mins > 0 else "Long 8-12m"
+    return f"{batch_slot} ({avg_duration_sec:.1f}s)" if avg_duration_sec > 0 else batch_slot
+
+
 def send_batch_summary_report(
     batch_slot: str,
     video_type: str,
@@ -305,14 +322,22 @@ def send_batch_summary_report(
     results: List[Dict[str, Any]],
 ) -> bool:
     ok_count = sum(1 for r in results if r.get("yt_ok") and r.get("fb_ok"))
+    durs = [float(r["duration_sec"]) for r in results if r.get("duration_sec")]
+    avg_dur = (sum(durs) / len(durs)) if durs else 0.0
+    batch_label = _format_batch_label(batch_slot, video_type, avg_dur)
+
+    header = f"<b>Terra Archive — {html.escape(batch_label)} • {ok_count}/{len(results)} OK</b>"
     lines = [
-        f"<b>Terra Archive — {html.escape(batch_slot)} ({html.escape(video_type)})</b>",
-        f"Status: <b>{ok_count}/{len(results)} OK</b>",
-        f"Topic: {html.escape(topic_title[:120])}",
+        header,
+        f"📌 {html.escape(topic_title.strip()[:120])}",
         "",
     ]
-    for r in results:
-        lang = r["lang"].upper()
+
+    order_map = {code: idx for idx, code in enumerate(TELEGRAM_DISPLAY_ORDER)}
+    ordered = sorted(results, key=lambda x: order_map.get(str(x.get("lang", "")).lower(), 99))
+
+    for r in ordered:
+        lang = str(r.get("lang", "")).upper()
         pub_str = format_dhaka_time(r["publish_at"]) if r.get("publish_at") else "—"
         yt_part = (
             f'<a href="{html.escape(r["yt_url"])}">YT</a>'
@@ -324,5 +349,5 @@ def send_batch_summary_report(
             if r.get("fb_ok") and r.get("fb_url")
             else "FB ❌"
         )
-        lines.append(f"• <b>{lang}</b> | {pub_str} | {yt_part} • {fb_part}")
+        lines.append(f"🌐 {lang} — {pub_str} | {yt_part} • {fb_part}")
     return send_telegram_message("\n".join(lines))
