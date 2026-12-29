@@ -36,48 +36,72 @@ def build_short_overlay_png(
     height: int = 1920,
     lang: str = "en",
 ) -> Path:
-    """Create sleek, non-overflowing transparent RGBA overlay with Era badge & compact wrapped Top Hook."""
+    """Create sleek, auto-shrinking transparent RGBA overlay strictly inside mobile safe zones."""
     import textwrap
+
+    is_cjk = lang in ("ja", "ko")
+    max_safe_w = width - 160  # >= 80px safe margin on both sides for mobile UI
 
     img = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
 
-    # Era / Realm badge (sleek compact top pill inside safe area)
-    badge_text = (era_badge or "TERRA ARCHIVE").strip().upper()[:24]
-    badge_font = _load_overlay_font(24, lang)
+    # Era / Realm badge (strict character limit + auto-shrink font)
+    badge_limit = 10 if is_cjk else 20
+    badge_text = (era_badge or "TERRA ARCHIVE").strip().upper()[:badge_limit]
+    badge_size = 24
+    badge_font = _load_overlay_font(badge_size, lang)
+    while badge_size > 16:
+        b_box = draw.textbbox((0, 0), badge_text, font=badge_font)
+        if (b_box[2] - b_box[0]) <= max_safe_w - 40:
+            break
+        badge_size -= 2
+        badge_font = _load_overlay_font(badge_size, lang)
     b_box = draw.textbbox((0, 0), badge_text, font=badge_font)
     bt_w, bt_h = b_box[2] - b_box[0], b_box[3] - b_box[1]
-    bw = min(width - 140, bt_w + 40)
+    bw = min(max_safe_w, bt_w + 40)
     bh = bt_h + 20
     bx = (width - bw) // 2
-    by = 92
+    by = 96
     draw.rounded_rectangle(
         (bx, by, bx + bw, by + bh),
         radius=bh // 2,
-        fill=(6, 13, 20, 195),
-        outline=(212, 175, 55, 225),
+        fill=(6, 13, 20, 205),
+        outline=(212, 175, 55, 235),
         width=2,
     )
-    draw.text(((width - bt_w) // 2 - b_box[0], by + (bh - bt_h) // 2 - b_box[1]), badge_text, font=badge_font, fill=(212, 175, 55, 255))
+    draw.text(
+        ((width - bt_w) // 2 - b_box[0], by + (bh - bt_h) // 2 - b_box[1]),
+        badge_text,
+        font=badge_font,
+        fill=(212, 175, 55, 255),
+    )
 
-    # Compact wrapped Top Hook Banner (never clips left/right edges!)
-    hook_text = (hook_banner or "").strip()[:48]
+    # Concise Top Hook Banner (strict char limit, 2-line wrap, auto-shrink font so NEVER clips)
+    hook_limit = 16 if is_cjk else 34
+    hook_text = (hook_banner or "").strip()[:hook_limit]
     if hook_text:
-        hook_font = _load_overlay_font(34 if lang not in ("ja", "ko") else 32, lang)
-        wrap_w = 24 if lang not in ("ja", "ko") else 13
+        wrap_w = 10 if is_cjk else 20
         h_lines = textwrap.wrap(hook_text, width=wrap_w)[:2]
+        hook_size = 34 if not is_cjk else 30
+        hook_font = _load_overlay_font(hook_size, lang)
+        while hook_size > 20:
+            line_boxes = [draw.textbbox((0, 0), ln, font=hook_font) for ln in h_lines]
+            if max((b[2] - b[0]) for b in line_boxes) <= max_safe_w - 52:
+                break
+            hook_size -= 2
+            hook_font = _load_overlay_font(hook_size, lang)
         line_boxes = [draw.textbbox((0, 0), ln, font=hook_font) for ln in h_lines]
         max_lw = max((b[2] - b[0]) for b in line_boxes)
         total_lh = sum((b[3] - b[1]) for b in line_boxes) + max(0, (len(h_lines) - 1) * 10)
-        hw = min(width - 120, max_lw + 48)
+        hw = min(max_safe_w, max_lw + 52)
         hh = total_lh + 28
         hx = (width - hw) // 2
         hy = by + bh + 18
         draw.rounded_rectangle(
             (hx, hy, hx + hw, hy + hh),
             radius=14,
-            fill=(6, 13, 20, 185),
-            outline=(0, 229, 255, 190),
+            fill=(6, 13, 20, 205),
+            outline=(0, 229, 255, 205),
             width=2,
         )
         cy = hy + 14
