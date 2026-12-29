@@ -157,7 +157,7 @@ def compute_next_publish_time(lang: str, batch_slot: str, min_lead_minutes: int 
 
 
 def format_dhaka_time(dt_utc: datetime) -> str:
-    """Format a UTC datetime strictly in Asia/Dhaka using আজ/কাল."""
+    """Format a UTC datetime strictly in Asia/Dhaka using আজ/কাল (no leading zero on hour)."""
     now_dhaka = datetime.now(DHAKA_TZ).date()
     dt_dhaka = dt_utc.astimezone(DHAKA_TZ)
     day_diff = (dt_dhaka.date() - now_dhaka).days
@@ -167,4 +167,7 @@ def format_dhaka_time(dt_utc: datetime) -> str:
         day_label = "কাল"
     else:
         day_label = dt_dhaka.strftime("%d %b")
-    return f"{day_label} {dt_dhaka.strftime('%I:%M %p')}"
+    hour_12 = dt_dhaka.strftime("%I").lstrip("0") or "12"
+    minute = dt_dhaka.strftime("%M")
+    ampm = dt_dhaka.strftime("%p")
+    return f"{day_label} {hour_12}:{minute} {ampm}"
