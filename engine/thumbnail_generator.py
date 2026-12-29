@@ -58,20 +58,31 @@ def generate_thumbnail(
     used_hashes = {r.get("bg_hash") for r in recent if r.get("bg_hash")}
     used_headlines = {str(r.get("headline", "")).lower().strip() for r in recent}
 
-    # Shorten headline to 2-4 punchy words
-    words = [w for w in headline.strip().split() if w]
-    short_headline = " ".join(words[:4]).upper() if lang not in ("ja", "ko") else headline.strip()[:14]
+    # Enforce minimal mobile-first headline: max 2-4 words (or <= 12 chars for CJK)
+    raw_hl = headline.strip().replace("#", "").replace("\n", " ")
+    words = [w for w in raw_hl.split() if w]
+    short_headline = " ".join(words[:4]).upper() if lang not in ("ja", "ko") else raw_hl[:12]
     if short_headline.lower() in used_headlines and len(words) > 2:
         short_headline = " ".join(words[:3]).upper()
 
     tmp_bg = out_path.with_suffix(".bg.jpg")
     bg_path: Optional[Path] = None
 
+    # Composition-guided directives for bold focal subject & strong figure-ground separation
+    base_directive = (
+        "one bold focal subject, strong figure-ground separation, dramatic rim lighting, "
+        "shallow depth of field, softly blurred dark abyssal background, high contrast mobile-first composition, "
+        "zero clutter, no text, no watermark, no logos"
+    )
     for attempt in range(3):
-        varied_prompt = prompt if attempt == 0 else f"{prompt}, alternative camera angle {attempt + 1}, dramatic lighting"
+        varied_prompt = (
+            f"{prompt}, {base_directive}"
+            if attempt == 0
+            else f"{prompt}, alternative dramatic angle {attempt + 1}, {base_directive}"
+        )
         cand = generate_cf_flux_image(varied_prompt, tmp_bg, 1920, 1080)
         if not cand:
-            cand = fetch_pixabay_photo(f"{realm} nature mystery", tmp_bg, 1920, 1080)
+            cand = fetch_pixabay_photo(f"{realm} dramatic closeup", tmp_bg, 1920, 1080)
         if not cand:
             cand = create_fallback_plate(varied_prompt, tmp_bg, 1920, 1080)
         h = _bg_hash(cand)
@@ -83,45 +94,46 @@ def generate_thumbnail(
     final_hash = _bg_hash(bg_path)
 
     img = Image.open(bg_path).convert("RGBA")
-    img = ImageEnhance.Contrast(img).enhance(1.18)
-    img = ImageEnhance.Color(img).enhance(1.15)
+    img = ImageEnhance.Contrast(img).enhance(1.24)
+    img = ImageEnhance.Color(img).enhance(1.18)
 
-    # Cinematic dark vignette for high-contrast central typography
-    overlay = Image.new("RGBA", (1920, 1080), (6, 13, 20, 95))
+    # Strong figure-ground separation: subtle dark global glaze + soft central legibility scrim
+    overlay = Image.new("RGBA", (1920, 1080), (6, 13, 20, 75))
     draw_ov = ImageDraw.Draw(overlay)
-    draw_ov.rectangle((390, 260, 1530, 820), fill=(6, 13, 20, 110))
+    draw_ov.rounded_rectangle((360, 270, 1560, 810), radius=48, fill=(6, 13, 20, 128))
     img = Image.alpha_composite(img, overlay)
 
     draw = ImageDraw.Draw(img)
     # Central ~60% Safe-Zone: width 1140px centered at x=960 -> [390..1530]
-    font_size = 136 if lang not in ("ja", "ko") else 112
+    font_size = 144 if lang not in ("ja", "ko") else 118
     font = _load_font(font_size, lang)
 
-    wrapped = textwrap.wrap(short_headline, width=12 if lang not in ("ja", "ko") else 8)[:2]
+    wrapped = textwrap.wrap(short_headline, width=11 if lang not in ("ja", "ko") else 7)[:2]
     while wrapped:
         max_w = max(draw.textbbox((0, 0), ln, font=font)[2] for ln in wrapped)
-        if max_w <= 1080 or font_size <= 64:
+        if max_w <= 1060 or font_size <= 64:
             break
-        font_size -= 10
+        font_size -= 8
         font = _load_font(font_size, lang)
 
-    line_heights = [draw.textbbox((0, 0), ln, font=font)[3] for ln in wrapped]
-    total_h = sum(line_heights) + max(0, (len(wrapped) - 1) * 24)
+    line_boxes = [draw.textbbox((0, 0), ln, font=font) for ln in wrapped]
+    line_heights = [b[3] - b[1] for b in line_boxes]
+    total_h = sum(line_heights) + max(0, (len(wrapped) - 1) * 28)
     y = (1080 - total_h) // 2
 
-    for idx, ln in enumerate(wrapped):
-        bbox = draw.textbbox((0, 0), ln, font=font)
+    for idx, (ln, bbox) in enumerate(zip(wrapped, line_boxes)):
         tw = bbox[2] - bbox[0]
-        x = 960 - tw // 2
-        # Soft drop shadow
-        draw.text((x + 6, y + 6), ln, font=font, fill=(0, 0, 0, 210))
-        # Alternate crisp white and antique gold for visual punch
-        fill_color = (245, 247, 250, 255) if idx == 0 else (212, 175, 55, 255)
-        draw.text((x, y), ln, font=font, fill=fill_color, stroke_width=6, stroke_fill=(6, 13, 20, 255))
-        y += line_heights[idx] + 24
+        x = 960 - tw // 2 - bbox[0]
+        ty = y - bbox[1]
+        # Deep mobile-first drop shadow
+        draw.text((x + 8, ty + 8), ln, font=font, fill=(0, 0, 0, 225))
+        # High-contrast alternating white & antique gold with thick dark stroke
+        fill_color = (248, 250, 252, 255) if idx == 0 else (212, 175, 55, 255)
+        draw.text((x, ty), ln, font=font, fill=fill_color, stroke_width=8, stroke_fill=(6, 13, 20, 255))
+        y += line_heights[idx] + 28
 
-    # Subtle accent bar inside safe-zone
-    draw.rectangle((760, 1080 - 150, 1160, 1080 - 140), fill=(0, 229, 255, 230))
+    # Subtle bioluminescent cyan accent bar inside safe-zone
+    draw.rounded_rectangle((780, 1080 - 148, 1140, 1080 - 136), radius=6, fill=(0, 229, 255, 235))
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.convert("RGB").save(out_path, format="JPEG", quality=92)
