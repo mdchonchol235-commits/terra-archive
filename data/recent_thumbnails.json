@@ -1,48 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "baf5ac645f423faebe533873",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
-      "headline": "치명적인 바다 호수",
-      "language": "ko",
-      "created_at": "2026-12-27T20:34:43.392126+00:00"
-    },
-    {
-      "bg_hash": "53b53d13e663e453623bf37a",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
-      "headline": "TOXISCHE OZEANSEEN",
-      "language": "de",
-      "created_at": "2026-12-27T20:37:13.174439+00:00"
-    },
-    {
-      "bg_hash": "f7a74547e8e1eb199349f03b",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
-      "headline": "LACS OCÉANIQUES TOXIQUES",
-      "language": "fr",
-      "created_at": "2026-12-27T20:39:28.925003+00:00"
-    },
-    {
-      "bg_hash": "c8e069196a9bc2be6fe339b8",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
-      "headline": "LAGOS OCEÂNICOS TÓXICOS",
-      "language": "pt",
-      "created_at": "2026-12-27T20:42:37.975354+00:00"
-    },
-    {
-      "bg_hash": "c12b3a678fa237e8a4c612cb",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of an underwater brine pool with shimmering dense water boundaries, dark abyssal ocean floor, hyper-detailed marine geology, no text, no watermark, no logos",
-      "headline": "LAGOS OCEÁNICOS TÓXICOS",
-      "language": "es",
-      "created_at": "2026-12-27T20:45:04.565852+00:00"
-    },
-    {
-      "bg_hash": "8f21d930a110e90165a7126f",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
-      "headline": "無敵のクマムシ",
-      "language": "ja",
-      "created_at": "2026-12-28T01:33:11.894024+00:00"
-    },
-    {
       "bg_hash": "c09454da61d556b574fb8280",
       "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tardigrade on moss, extreme macro lens, dramatic studio lighting, 8k resolution, no text, no watermark, no logos",
       "headline": "불사신 물곰",
@@ -209,6 +167,48 @@
       "headline": "INVISIBLE FROG",
       "language": "en",
       "created_at": "2026-12-29T01:48:12.318150+00:00"
+    },
+    {
+      "bg_hash": "afe9d49bd65daf67095f1e46",
+      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
+      "headline": "森の神経網",
+      "language": "ja",
+      "created_at": "2026-12-29T04:36:51.213201+00:00"
+    },
+    {
+      "bg_hash": "d86a27a8ccdbf2b2425397b6",
+      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
+      "headline": "지하의 거대한 숲",
+      "language": "ko",
+      "created_at": "2026-12-29T04:47:40.223675+00:00"
+    },
+    {
+      "bg_hash": "56295a14fdcae5c6e58eb5ca",
+      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
+      "headline": "DAS WOOD WIDE WEB",
+      "language": "de",
+      "created_at": "2026-12-29T04:59:25.404428+00:00"
+    },
+    {
+      "bg_hash": "ee89703bc97e1c25a343d17f",
+      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
+      "headline": "LE WOOD WIDE WEB",
+      "language": "fr",
+      "created_at": "2026-12-29T05:09:39.946666+00:00"
+    },
+    {
+      "bg_hash": "13e54ad7f3963cc44feeef7e",
+      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
+      "headline": "A INTERNET DA FLORESTA",
+      "language": "pt",
+      "created_at": "2026-12-29T05:20:37.264594+00:00"
+    },
+    {
+      "bg_hash": "b11293d42a6f285556d1a115",
+      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
+      "headline": "LA WEB DE LOS",
+      "language": "es",
+      "created_at": "2026-12-29T05:30:14.361403+00:00"
     }
   ]
 }
