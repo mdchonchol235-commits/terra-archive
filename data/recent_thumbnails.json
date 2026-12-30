@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "d0391b6327a70e2b9450ea58",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
-      "headline": "GRENOUILLE INVISIBLE",
-      "language": "fr",
-      "created_at": "2026-12-29T01:40:06.667844+00:00"
-    },
-    {
-      "bg_hash": "5badea676805b7151c056d54",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
-      "headline": "RANA INVISIBLE",
-      "language": "es",
-      "created_at": "2026-12-29T01:44:09.610759+00:00"
-    },
-    {
-      "bg_hash": "b6d730a4be7c203fb783b91b",
-      "prompt": "Ultra-photorealistic cinematic documentary keyframe of a tiny translucent glass frog resting on a vibrant green leaf, macro photography, dramatic natural side lighting, shallow depth of field, no text, no watermark, no logos",
-      "headline": "INVISIBLE FROG",
-      "language": "en",
-      "created_at": "2026-12-29T01:48:12.318150+00:00"
-    },
-    {
-      "bg_hash": "afe9d49bd65daf67095f1e46",
-      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
-      "headline": "森の神経網",
-      "language": "ja",
-      "created_at": "2026-12-29T04:36:51.213201+00:00"
-    },
-    {
-      "bg_hash": "d86a27a8ccdbf2b2425397b6",
-      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
-      "headline": "지하의 거대한 숲",
-      "language": "ko",
-      "created_at": "2026-12-29T04:47:40.223675+00:00"
-    },
-    {
-      "bg_hash": "56295a14fdcae5c6e58eb5ca",
-      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
-      "headline": "DAS WOOD WIDE WEB",
-      "language": "de",
-      "created_at": "2026-12-29T04:59:25.404428+00:00"
-    },
-    {
-      "bg_hash": "ee89703bc97e1c25a343d17f",
-      "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
-      "headline": "LE WOOD WIDE WEB",
-      "language": "fr",
-      "created_at": "2026-12-29T05:09:39.946666+00:00"
-    },
-    {
       "bg_hash": "13e54ad7f3963cc44feeef7e",
       "prompt": "Cinematic macro shot of glowing fungal mycelium threads interwoven with ancient tree roots deep under moist dark soil, soft cyan and golden light pulsing through microscopic mycorrhizal channels, volumetric dirt particles, 8k resolution, National Geographic documentary style, no text, no watermark",
       "headline": "A INTERNET DA FLORESTA",
@@ -209,6 +160,55 @@
       "headline": "THE SILENT GIANT",
       "language": "en",
       "created_at": "2026-12-30T07:55:09.942910+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "光る神秘の森",
+      "language": "ja",
+      "created_at": "2026-12-30T20:36:03.091287+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "형광빛의 숲",
+      "language": "ko",
+      "created_at": "2026-12-30T20:39:11.124022+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "LEUCHTEND WÄLDER",
+      "language": "de",
+      "created_at": "2026-12-30T20:42:23.993103+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "FORÊTS ÉLECTRIQUES",
+      "language": "fr",
+      "created_at": "2026-12-30T20:45:34.291035+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "FLORESTAS ELÉTRICAS",
+      "language": "pt",
+      "created_at": "2026-12-30T20:50:31.795123+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "BOSQUES ELÉCTRICOS",
+      "language": "es",
+      "created_at": "2026-12-30T20:53:23.518330+00:00"
+    },
+    {
+      "bg_hash": "acb929d9267814658fa4e50f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "ELECTRIC FORESTS",
+      "language": "en",
+      "created_at": "2026-12-30T20:58:32.665648+00:00"
     }
   ]
 }
