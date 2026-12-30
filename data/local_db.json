@@ -2882,14 +2882,14 @@
       "facebook_video_id": "1186241257109640",
       "facebook_url": "https://www.facebook.com/1559066850619287/videos/1186241257109640",
       "facebook_publish_at": "2026-12-31T01:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1186241257109640_1787089669055210",
+      "facebook_commented_at": "2026-12-30T08:17:41.667542+00:00",
       "thumbnail_hash": "acb929d9267814658fa4e50f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-30T07:18:49.516353+00:00",
-      "updated_at": "2026-12-30T07:18:49.516353+00:00",
-      "pending_comment_text": "Si Pando ha sobrevivido durante 80,000 años a través de eras glaciales y cambios tectónicos, ¿qué lecciones pueden aprender los conservacionistas modernos de su resiliente red de raíces para proteger otros ecosistemas frágiles?"
+      "updated_at": "2026-12-30T08:17:41.667561+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "3bc32d57-c48c-425b-8c2d-b2080a2553bc",
@@ -2934,14 +2934,14 @@
       "facebook_video_id": "2642000442891762",
       "facebook_url": "https://www.facebook.com/1424598534079755/videos/2642000442891762",
       "facebook_publish_at": "2026-12-31T00:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "2642000442891762_1707965801039243",
+      "facebook_commented_at": "2026-12-30T08:17:44.358637+00:00",
       "thumbnail_hash": "acb929d9267814658fa4e50f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-30T08:13:08.985838+00:00",
-      "updated_at": "2026-12-30T08:13:08.985838+00:00",
-      "pending_comment_text": "If Pando has survived for 80,000 years through ice ages and tectonic shifts, what lessons can modern conservationists learn from its resilient root network to protect other fragile ecosystems?"
+      "updated_at": "2026-12-30T08:17:44.358658+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
