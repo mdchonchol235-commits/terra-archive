@@ -110,6 +110,11 @@ def upload_to_youtube(
     return {"video_id": vid_id, "url": yt_url}
 
 
+def _raise_for_fb(resp: requests.Response, step: str) -> None:
+    if not resp.ok:
+        raise RuntimeError(f"FB {step} HTTP {resp.status_code}: {resp.text[:350]}")
+
+
 def upload_to_facebook(
     lang: str,
     video_path: Path,
@@ -133,7 +138,7 @@ def upload_to_facebook(
             data={"upload_phase": "start", "access_token": page_token},
             timeout=60,
         )
-        start_r.raise_for_status()
+        _raise_for_fb(start_r, "reels start")
         start_data = start_r.json()
         video_id = start_data["video_id"]
         upload_url = start_data["upload_url"]
@@ -150,7 +155,7 @@ def upload_to_facebook(
                 data=vf,
                 timeout=300,
             )
-        up_r.raise_for_status()
+        _raise_for_fb(up_r, "reels transfer")
 
         fin_r = requests.post(
             f"{base_url}/video_reels",
@@ -164,7 +169,7 @@ def upload_to_facebook(
             },
             timeout=60,
         )
-        fin_r.raise_for_status()
+        _raise_for_fb(fin_r, "reels finish")
         return {"video_id": video_id, "url": f"https://www.facebook.com/reel/{video_id}"}
 
     # Long video (medium / deep_dive) via resumable /videos endpoint
