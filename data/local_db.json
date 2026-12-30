@@ -3078,14 +3078,14 @@
       "facebook_video_id": "4697152943885610",
       "facebook_url": "https://www.facebook.com/reel/4697152943885610",
       "facebook_publish_at": "2026-12-31T08:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "4697152943885610_1670573167331080",
+      "facebook_commented_at": "2026-12-30T21:32:40.640978+00:00",
       "thumbnail_hash": "acb929d9267814658fa4e50f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-30T20:44:19.071407+00:00",
-      "updated_at": "2026-12-30T20:44:19.071407+00:00",
-      "pending_comment_text": "Haben Sie schon einmal biolumineszierende Pilze in freier Wildbahn leuchten sehen? Schreiben Sie es uns in die Kommentare!"
+      "updated_at": "2026-12-30T21:32:40.640995+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "2889fb01-bb3d-448d-9274-60c475ec0e96",
@@ -3128,14 +3128,14 @@
       "facebook_video_id": "1457003013182546",
       "facebook_url": "https://www.facebook.com/reel/1457003013182546",
       "facebook_publish_at": "2026-12-31T08:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1457003013182546_1533743165318348",
+      "facebook_commented_at": "2026-12-30T21:32:43.342985+00:00",
       "thumbnail_hash": "acb929d9267814658fa4e50f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-30T20:47:21.677179+00:00",
-      "updated_at": "2026-12-30T20:47:21.677179+00:00",
-      "pending_comment_text": "Avez-vous déjà observé des champignons bioluminescents dans la nature ? Dites-le-nous en commentaire !"
+      "updated_at": "2026-12-30T21:32:43.343004+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "d0194486-017a-4269-b3f9-445bcc29286c",
