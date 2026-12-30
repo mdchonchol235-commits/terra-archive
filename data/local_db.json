@@ -3178,14 +3178,14 @@
       "facebook_video_id": "1193444773652033",
       "facebook_url": "https://www.facebook.com/reel/1193444773652033",
       "facebook_publish_at": "2026-12-31T11:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1193444773652033_3379129925753368",
+      "facebook_commented_at": "2026-12-30T21:03:14.493841+00:00",
       "thumbnail_hash": "acb929d9267814658fa4e50f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-30T20:52:15.262238+00:00",
-      "updated_at": "2026-12-30T20:52:15.262238+00:00",
-      "pending_comment_text": "Você já testemunhou fungos bioluminescentes brilhando na natureza? Conte para gente nos comentários!"
+      "updated_at": "2026-12-30T21:03:14.493856+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "46d65511-5ec0-4bd1-80cd-b6d80547dbd3",
@@ -3228,14 +3228,14 @@
       "facebook_video_id": "2625634804627210",
       "facebook_url": "https://www.facebook.com/reel/2625634804627210",
       "facebook_publish_at": "2026-12-31T14:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "2625634804627210_1957959305581980",
+      "facebook_commented_at": "2026-12-30T21:03:17.318676+00:00",
       "thumbnail_hash": "acb929d9267814658fa4e50f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-30T20:55:16.292866+00:00",
-      "updated_at": "2026-12-30T20:55:16.292866+00:00",
-      "pending_comment_text": "¿Alguna vez has presenciado hongos bioluminiscentes brillando en la naturaleza? ¡Cuéntanos abajo!"
+      "updated_at": "2026-12-30T21:03:17.318691+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "737a5136-f19d-4799-9f7d-ff3219621332",
