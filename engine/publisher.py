@@ -183,7 +183,7 @@ def upload_to_facebook(
         },
         timeout=60,
     )
-    init_r.raise_for_status()
+    _raise_for_fb(init_r, "videos start")
     init_data = init_r.json()
     session_id = init_data["upload_session_id"]
     video_id = init_data["video_id"]
@@ -205,7 +205,7 @@ def upload_to_facebook(
                 files={"video_file_chunk": ("chunk.mp4", chunk, "video/mp4")},
                 timeout=300,
             )
-            tr_r.raise_for_status()
+            _raise_for_fb(tr_r, "videos transfer")
             tr_data = tr_r.json()
             start_off = int(tr_data.get("start_offset", file_size))
             end_off = int(tr_data.get("end_offset", file_size))
@@ -223,7 +223,7 @@ def upload_to_facebook(
         },
         timeout=60,
     )
-    fin_r.raise_for_status()
+    _raise_for_fb(fin_r, "videos finish")
 
     # Upload custom thumbnail
     if thumbnail_path and thumbnail_path.exists():
