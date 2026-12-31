@@ -4117,14 +4117,14 @@
       "facebook_video_id": "1884602342646908",
       "facebook_url": "https://www.facebook.com/reel/1884602342646908",
       "facebook_publish_at": "2027-01-01T08:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1884602342646908_1166954632802062",
+      "facebook_commented_at": "2026-12-31T21:32:44.584390+00:00",
       "thumbnail_hash": "d6a37fe2a2b62e362880332b",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T20:40:26.228702+00:00",
-      "updated_at": "2026-12-31T20:40:26.228702+00:00",
-      "pending_comment_text": "Wenn Sie Ihr biologisches Alter jederzeit zurücksetzen könnten, würden Sie den Knopf drücken?"
+      "updated_at": "2026-12-31T21:32:44.584409+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "3b7cdd7c-9ad7-4534-ad36-7e6cff5502f4",
@@ -4166,14 +4166,14 @@
       "facebook_video_id": "1180495908078303",
       "facebook_url": "https://www.facebook.com/reel/1180495908078303",
       "facebook_publish_at": "2027-01-01T08:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1180495908078303_1827477278994942",
+      "facebook_commented_at": "2026-12-31T21:32:47.194787+00:00",
       "thumbnail_hash": "b87958c63c3e3a560640c8a2",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T20:42:37.043164+00:00",
-      "updated_at": "2026-12-31T20:42:37.043164+00:00",
-      "pending_comment_text": "Si vous pouviez réinitialiser votre âge biologique à tout moment, appuieriez-vous sur le bouton ?"
+      "updated_at": "2026-12-31T21:32:47.194806+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "c2490990-5f6b-4a92-a0f0-bd2abaa6f8d1",
