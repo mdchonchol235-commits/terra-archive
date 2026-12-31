@@ -4019,14 +4019,14 @@
       "facebook_video_id": "3000516310305188",
       "facebook_url": "https://www.facebook.com/reel/3000516310305188",
       "facebook_publish_at": "2027-01-01T01:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "3000516310305188_1209445148192370",
+      "facebook_commented_at": "2026-12-31T21:03:09.748435+00:00",
       "thumbnail_hash": "2a0f1aaa5b9ec1e71cb30b6e",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T20:35:06.596311+00:00",
-      "updated_at": "2026-12-31T20:35:06.596311+00:00",
-      "pending_comment_text": "もしいつでも自分の生物学的年齢をリセットできるとしたら、あなたはそのボタンを押しますか？"
+      "updated_at": "2026-12-31T21:03:09.748452+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "c917055d-5046-452b-a8ae-ef24952e09f1",
@@ -4068,14 +4068,14 @@
       "facebook_video_id": "1480980167358587",
       "facebook_url": "https://www.facebook.com/reel/1480980167358587",
       "facebook_publish_at": "2027-01-01T01:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1480980167358587_2327095054525533",
+      "facebook_commented_at": "2026-12-31T21:03:12.667863+00:00",
       "thumbnail_hash": "76a8762e7f4fc6ebc751c10c",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T20:37:51.185982+00:00",
-      "updated_at": "2026-12-31T20:37:51.185982+00:00",
-      "pending_comment_text": "언제든 생물학적 나이를 리셋할 수 있다면, 당신은 그 버튼을 누르시겠습니까?"
+      "updated_at": "2026-12-31T21:03:12.667878+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "abafa798-c23e-4c45-b706-e553faa65b10",
