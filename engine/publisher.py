@@ -112,7 +112,37 @@ def upload_to_youtube(
 
 def _raise_for_fb(resp: requests.Response, step: str) -> None:
     if not resp.ok:
-        raise RuntimeError(f"FB {step} HTTP {resp.status_code}: {resp.text[:350]}")
+        code = None
+        sub = None
+        msg = resp.text[:220]
+        try:
+            err = resp.json().get("error", {})
+            code = err.get("code")
+            sub = err.get("error_subcode")
+            msg = str(err.get("message", msg))[:220]
+        except Exception:
+            pass
+        raise RuntimeError(f"FB {step} HTTP {resp.status_code} (code={code}, sub={sub}): {msg}")
+
+
+def _fb_post_with_fallback(path: str, data: Dict[str, Any], host: str = "graph.facebook.com", files=None, timeout: int = 60) -> requests.Response:
+    """POST to Facebook Graph API with safe version fallback (v21.0 -> v20.0)."""
+    last_resp: Optional[requests.Response] = None
+    for ver in (FB_GRAPH_VERSION, "v20.0"):
+        url = f"https://{host}/{ver}/{path.lstrip('/')}"
+        resp = requests.post(url, data=data, files=files, timeout=timeout)
+        last_resp = resp
+        if resp.ok:
+            return resp
+        # Only fall back on non-auth/non-token version issues
+        try:
+            code = resp.json().get("error", {}).get("code")
+            if code in (190, 200):
+                break
+        except Exception:
+            pass
+    assert last_resp is not None
+    return last_resp
 
 
 def upload_to_facebook(
