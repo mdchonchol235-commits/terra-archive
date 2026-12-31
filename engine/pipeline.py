@@ -222,6 +222,8 @@ def run_batch(
             shutil.rmtree(lang_out, ignore_errors=True)
 
         results.append(row_result)
+        import time as _time
+        _time.sleep(1.2)  # small inter-language delay to prevent Gemini 429 bursts
 
     shutil.rmtree(shared_dir, ignore_errors=True)
     mark_topic_used(topic, video_type)
