@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "d2a0632236e2546e68694beb",
-      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
-      "headline": "CAZADOR CIEGO",
-      "language": "es",
-      "created_at": "2026-12-29T20:48:49.463625+00:00"
-    },
-    {
-      "bg_hash": "d2a0632236e2546e68694beb",
-      "prompt": "Ultra-photorealistic cinematic close-up of a star-nosed mole showing its fleshy tentacle appendages, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody underground tunnel background, no text, no watermark, no logos",
-      "headline": "BLIND SPEED HUNTER",
-      "language": "en",
-      "created_at": "2026-12-29T20:53:48.715308+00:00"
-    },
-    {
-      "bg_hash": "46ce8312ccf55c9f5937cee0",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "幻の巨大管クラゲ",
-      "language": "ja",
-      "created_at": "2026-12-30T01:36:41.583466+00:00"
-    },
-    {
-      "bg_hash": "46ce8312ccf55c9f5937cee0",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "대왕고래보다 긴 포식자",
-      "language": "ko",
-      "created_at": "2026-12-30T01:39:40.739403+00:00"
-    },
-    {
-      "bg_hash": "46ce8312ccf55c9f5937cee0",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "LÄNGER ALS BLAUWAL",
-      "language": "de",
-      "created_at": "2026-12-30T01:42:36.308539+00:00"
-    },
-    {
-      "bg_hash": "46ce8312ccf55c9f5937cee0",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "GÉANT DES ABYSSES",
-      "language": "fr",
-      "created_at": "2026-12-30T01:45:24.679567+00:00"
-    },
-    {
-      "bg_hash": "46ce8312ccf55c9f5937cee0",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "MAIOR QUE BALEIA",
-      "language": "pt",
-      "created_at": "2026-12-30T01:49:10.116974+00:00"
-    },
-    {
       "bg_hash": "7f992b29286abf7d0c38ca8f",
       "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "headline": "MÁS LARGO QUE BALLENA",
@@ -209,6 +160,55 @@
       "headline": "ANCIENT RAINFOREST",
       "language": "en",
       "created_at": "2026-12-31T01:56:35.972774+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "水底の命",
+      "language": "ja",
+      "created_at": "2026-12-31T04:42:32.231122+00:00"
+    },
+    {
+      "bg_hash": "32c92b57f1c46c974393f206",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "심해 최저점의 생명",
+      "language": "ko",
+      "created_at": "2026-12-31T04:53:12.133425+00:00"
+    },
+    {
+      "bg_hash": "db7c1306543c53aae27175e4",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "LEBEN AM GRUND",
+      "language": "de",
+      "created_at": "2026-12-31T05:02:38.955451+00:00"
+    },
+    {
+      "bg_hash": "b36b6d90d819ce14a2498e4d",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "LA VIE DANS LES",
+      "language": "fr",
+      "created_at": "2026-12-31T05:12:01.518801+00:00"
+    },
+    {
+      "bg_hash": "51ca5d630da28691b08826e4",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "VIDA NO ABISMO",
+      "language": "pt",
+      "created_at": "2026-12-31T05:20:42.495916+00:00"
+    },
+    {
+      "bg_hash": "7df7af3b7613ac38e8c4a8f5",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "VIDA EN EL ABISMO",
+      "language": "es",
+      "created_at": "2026-12-31T05:27:55.185517+00:00"
+    },
+    {
+      "bg_hash": "0fa4a11335a31361752921f9",
+      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
+      "headline": "LIFE AT THE BOTTOM",
+      "language": "en",
+      "created_at": "2026-12-31T05:47:27.850327+00:00"
     }
   ]
 }
