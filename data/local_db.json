@@ -4312,14 +4312,14 @@
       "facebook_video_id": "1595348025686320",
       "facebook_url": "https://www.facebook.com/reel/1595348025686320",
       "facebook_publish_at": "2027-01-01T14:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1595348025686320_4563140750593057",
+      "facebook_commented_at": "2026-12-31T22:33:18.670806+00:00",
       "thumbnail_hash": "576057d02b51d7bda2403fad",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T20:51:28.792344+00:00",
-      "updated_at": "2026-12-31T20:51:28.792344+00:00",
-      "pending_comment_text": "If you could reset your biological age at any moment, would you press the button?"
+      "updated_at": "2026-12-31T22:33:18.670827+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
