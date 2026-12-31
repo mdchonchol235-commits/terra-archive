@@ -10,6 +10,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 import requests
 
+from engine.analytics_feedback import pick_hook_style, pick_weighted_realm
 from engine.config import GEMINI_API_KEY, GEMINI_MODELS, VIDEO_SPECS, get_channel
 from engine.db import get_recent_topic_keys, record_topic
 
@@ -230,11 +231,13 @@ def _call_gemini(prompt: str, json_mode: bool = True, max_output_tokens: int = 8
             "contents": [{"parts": [{"text": prompt}]}],
             "generationConfig": gen_cfg,
         }
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 resp = requests.post(url, json=payload, timeout=90)
-                if resp.status_code == 429:
-                    time.sleep(3 * (attempt + 1))
+                if resp.status_code in (429, 503):
+                    wait_s = 3.0 * (2 ** attempt)
+                    print(f"[gemini] {model} HTTP {resp.status_code} (RESOURCE_EXHAUSTED/busy), backing off {wait_s:.1f}s (attempt {attempt + 1}/3)")
+                    time.sleep(wait_s)
                     continue
                 resp.raise_for_status()
                 data = resp.json()
@@ -249,8 +252,8 @@ def _call_gemini(prompt: str, json_mode: bool = True, max_output_tokens: int = 8
                     return text
             except Exception as exc:
                 last_err = exc
-                print(f"[gemini] {model} attempt {attempt + 1} failed: {exc}")
-                time.sleep(1.5)
+                print(f"[gemini] {model} attempt {attempt + 1}/3 failed: {exc}")
+                time.sleep(2.0 * (attempt + 1))
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
@@ -268,17 +271,18 @@ def choose_topic(video_type: str, forced_topic: Optional[str] = None) -> Dict[st
         slug = re.sub(r"[^a-z0-9]+", "_", forced_topic.lower()).strip("_")[:60]
         return {"topic_key": slug, "topic_title": forced_topic.strip(), "realm": "deep_sea"}
 
-    # Try rotating across realms for freshness
-    realm_order = list(REALMS)
-    random.shuffle(realm_order)
+    # Winner-biased realm selection with exploration floor & 30-day dedup cooldown
+    preferred_realm = pick_weighted_realm(list(recent))
+    preferred_hook = pick_hook_style()
+    realm_order = [preferred_realm] + [r for r in REALMS if r != preferred_realm]
     for realm in realm_order:
         candidates = [(k, t) for k, t in CURATED_TOPIC_SEEDS[realm] if k not in recent]
         if candidates:
             k, t = random.choice(candidates)
-            return {"topic_key": k, "topic_title": t, "realm": realm}
+            return {"topic_key": k, "topic_title": t, "realm": realm, "hook_style": preferred_hook}
 
     # Ask Gemini for a fresh science-backed Earth's Hidden Realms topic
-    realm = random.choice(REALMS)
+    realm = preferred_realm
     avoid_list = ", ".join(list(recent)[:30])
     prompt = (
         f"Generate ONE fresh, scientifically accurate documentary topic for 'Terra Archive' "
