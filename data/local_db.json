@@ -3873,14 +3873,14 @@
       "facebook_video_id": "1534327211953888",
       "facebook_url": "https://www.facebook.com/1623564567497579/videos/1534327211953888",
       "facebook_publish_at": "2026-12-31T22:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1534327211953888_29685055554480656",
+      "facebook_commented_at": "2026-12-31T07:03:08.793462+00:00",
       "thumbnail_hash": "51ca5d630da28691b08826e4",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T05:26:31.990729+00:00",
-      "updated_at": "2026-12-31T05:26:31.990729+00:00",
-      "pending_comment_text": "Se você pudesse descer até a Depressão Challenger em um submersível, coragem teria para enfrentar a queda de 11.000 metros e ver o abismo de perto?"
+      "updated_at": "2026-12-31T07:03:08.793478+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "45b62423-fa0b-4f4d-930a-fe951450bd63",
@@ -3925,14 +3925,14 @@
       "facebook_video_id": "3743168842516132",
       "facebook_url": "https://www.facebook.com/1559066850619287/videos/3743168842516132",
       "facebook_publish_at": "2027-01-01T01:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "3743168842516132_4673527359570669",
+      "facebook_commented_at": "2026-12-31T07:03:12.151769+00:00",
       "thumbnail_hash": "7df7af3b7613ac38e8c4a8f5",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T05:34:45.315088+00:00",
-      "updated_at": "2026-12-31T05:34:45.315088+00:00",
-      "pending_comment_text": "Si pudieras descender al Challenger Deep en un sumergible, ¿tearriesgarías a la caída de 11,000 metros para ver el abismo de primera mano?"
+      "updated_at": "2026-12-31T07:03:12.151787+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "105ab730-8745-4566-907b-c028dbbb9587",
