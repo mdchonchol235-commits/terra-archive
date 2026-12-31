@@ -3619,14 +3619,14 @@
       "facebook_video_id": "29573991542241351",
       "facebook_url": "https://www.facebook.com/reel/29573991542241351",
       "facebook_publish_at": "2026-12-31T19:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "29573991542241351_1890877032152641",
+      "facebook_commented_at": "2026-12-31T02:33:18.983300+00:00",
       "thumbnail_hash": "e474146dd7f3a4ca71f61259",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2026-12-31T01:58:41.032037+00:00",
-      "updated_at": "2026-12-31T01:58:41.032037+00:00",
-      "pending_comment_text": "Which ancient plant species do you find the most fascinating?"
+      "updated_at": "2026-12-31T02:33:18.983315+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
