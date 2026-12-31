@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "7f992b29286abf7d0c38ca8f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "MÁS LARGO QUE BALLENA",
-      "language": "es",
-      "created_at": "2026-12-30T01:51:10.529066+00:00"
-    },
-    {
-      "bg_hash": "27ba03bdf4f796211f94dbd3",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing giant siphonophore in the deep sea, strong figure-ground separation, dramatic bioluminescent rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "LONGER THAN BLUE WHALE",
-      "language": "en",
-      "created_at": "2026-12-30T01:55:18.537652+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "沈黙の巨人",
-      "language": "ja",
-      "created_at": "2026-12-30T04:50:21.603782+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "침묵하는 거인",
-      "language": "ko",
-      "created_at": "2026-12-30T05:17:58.537846+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "DER STILLE RIESE",
-      "language": "de",
-      "created_at": "2026-12-30T05:44:35.633286+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "LE GÉANT SILENCIEUX",
-      "language": "fr",
-      "created_at": "2026-12-30T06:12:19.827390+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "O GIGANTE SILENCIOSO",
-      "language": "pt",
-      "created_at": "2026-12-30T06:38:11.967330+00:00"
-    },
-    {
       "bg_hash": "acb929d9267814658fa4e50f",
       "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
       "headline": "EL GIGANTE SILENCIOSO",
@@ -209,6 +160,55 @@
       "headline": "LIFE AT THE BOTTOM",
       "language": "en",
       "created_at": "2026-12-31T05:47:27.850327+00:00"
+    },
+    {
+      "bg_hash": "2a0f1aaa5b9ec1e71cb30b6e",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "死を克服する",
+      "language": "ja",
+      "created_at": "2026-12-31T20:32:48.528447+00:00"
+    },
+    {
+      "bg_hash": "76a8762e7f4fc6ebc751c10c",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "죽음을 거스르다",
+      "language": "ko",
+      "created_at": "2026-12-31T20:35:30.431199+00:00"
+    },
+    {
+      "bg_hash": "d6a37fe2a2b62e362880332b",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "ÜBERLISTET DEN TOD",
+      "language": "de",
+      "created_at": "2026-12-31T20:38:13.927540+00:00"
+    },
+    {
+      "bg_hash": "b87958c63c3e3a560640c8a2",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "VAINCRE LA MORT",
+      "language": "fr",
+      "created_at": "2026-12-31T20:40:47.025640+00:00"
+    },
+    {
+      "bg_hash": "ab405aebac313c6c304047cc",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "VENCENDO A MORTE",
+      "language": "pt",
+      "created_at": "2026-12-31T20:43:09.868335+00:00"
+    },
+    {
+      "bg_hash": "b63d5a1184c1159ef26701cb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "VENCIÉNDOLE A LA MUERTE",
+      "language": "es",
+      "created_at": "2026-12-31T20:45:30.590980+00:00"
+    },
+    {
+      "bg_hash": "576057d02b51d7bda2403fad",
+      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "DEFYING DEATH",
+      "language": "en",
+      "created_at": "2026-12-31T20:49:26.117520+00:00"
     }
   ]
 }
