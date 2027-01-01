@@ -5012,14 +5012,14 @@
       "facebook_video_id": "1199715512550780",
       "facebook_url": "https://www.facebook.com/1424598534079755/videos/1199715512550780",
       "facebook_publish_at": "2027-01-02T00:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1199715512550780_1796358615157571",
+      "facebook_commented_at": "2027-01-01T06:32:45.427782+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T05:49:50.218463+00:00",
-      "updated_at": "2027-01-01T05:49:50.218463+00:00",
-      "pending_comment_text": "If you could ask a deep-sea creature one question through flashes of light, what would you want to know?"
+      "updated_at": "2027-01-01T06:32:45.427798+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
