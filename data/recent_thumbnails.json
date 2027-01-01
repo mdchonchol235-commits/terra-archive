@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "SELVA MILENARIA",
-      "language": "es",
-      "created_at": "2026-12-31T01:51:30.382361+00:00"
-    },
-    {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "ANCIENT RAINFOREST",
-      "language": "en",
-      "created_at": "2026-12-31T01:56:35.972774+00:00"
-    },
-    {
-      "bg_hash": "46ce8312ccf55c9f5937cee0",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "水底の命",
-      "language": "ja",
-      "created_at": "2026-12-31T04:42:32.231122+00:00"
-    },
-    {
-      "bg_hash": "32c92b57f1c46c974393f206",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "심해 최저점의 생명",
-      "language": "ko",
-      "created_at": "2026-12-31T04:53:12.133425+00:00"
-    },
-    {
-      "bg_hash": "db7c1306543c53aae27175e4",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "LEBEN AM GRUND",
-      "language": "de",
-      "created_at": "2026-12-31T05:02:38.955451+00:00"
-    },
-    {
-      "bg_hash": "b36b6d90d819ce14a2498e4d",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "LA VIE DANS LES",
-      "language": "fr",
-      "created_at": "2026-12-31T05:12:01.518801+00:00"
-    },
-    {
-      "bg_hash": "51ca5d630da28691b08826e4",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "VIDA NO ABISMO",
-      "language": "pt",
-      "created_at": "2026-12-31T05:20:42.495916+00:00"
-    },
-    {
       "bg_hash": "7df7af3b7613ac38e8c4a8f5",
       "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
       "headline": "VIDA EN EL ABISMO",
@@ -209,6 +160,55 @@
       "headline": "OCEAN'S SILENT GLOW",
       "language": "en",
       "created_at": "2027-01-01T05:42:15.130915+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "押し潰される深海",
+      "language": "ja",
+      "created_at": "2027-01-01T20:35:41.995729+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "압도적인 심해",
+      "language": "ko",
+      "created_at": "2027-01-01T20:39:03.050723+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "ZERMALMENDER DRUCK",
+      "language": "de",
+      "created_at": "2027-01-01T20:42:17.268559+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "PRESSION FATALE",
+      "language": "fr",
+      "created_at": "2027-01-01T20:45:18.211241+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "PRESSÃO EXTREMA",
+      "language": "pt",
+      "created_at": "2027-01-01T20:48:14.274019+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "PRESIÓN EXTREMA",
+      "language": "es",
+      "created_at": "2027-01-01T20:51:01.612010+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "CRUSHING DEPTH",
+      "language": "en",
+      "created_at": "2027-01-01T20:55:24.436724+00:00"
     }
   ]
 }
