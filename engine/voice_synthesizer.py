@@ -207,6 +207,34 @@ def _ass_time(sec: float) -> str:
     return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
 
 
+def _wrap_cjk_two_lines(words: List[Dict], max_chars_per_line: int = 11) -> str:
+    """Wrap long CJK karaoke phrases into at most 2 balanced lines using \\N so text never clips."""
+    total_chars = sum(len(str(w["word"])) for w in words)
+    if total_chars <= max_chars_per_line:
+        return "".join(
+            f"{{\\kf{max(8, int(round((w['end'] - w['start']) * 100)))}}}{str(w['word']).replace('{', '').replace('}', '').replace(chr(10), ' ').strip()}"
+            for w in words
+            if str(w["word"]).strip()
+        )
+    mid = total_chars / 2.0
+    acc = 0
+    split_idx = max(1, len(words) // 2)
+    for i, w in enumerate(words):
+        acc += len(str(w["word"]))
+        if acc >= mid:
+            split_idx = min(len(words) - 1, max(1, i + 1))
+            break
+
+    def _fmt(seg: List[Dict]) -> str:
+        return "".join(
+            f"{{\\kf{max(8, int(round((w['end'] - w['start']) * 100)))}}}{str(w['word']).replace('{', '').replace('}', '').replace(chr(10), ' ').strip()}"
+            for w in seg
+            if str(w["word"]).strip()
+        )
+
+    return f"{_fmt(words[:split_idx])}\\N{_fmt(words[split_idx:])}"
+
+
 def build_gold_karaoke_ass(
     words: List[Dict],
     out_ass: Path,
@@ -214,15 +242,29 @@ def build_gold_karaoke_ass(
     height: int = 1920,
     lang: str = "en",
 ) -> Path:
-    """Build crisp, strictly bottom-centered gold karaoke .ass subtitles with orphan merging."""
+    """Build crisp Reels/Shorts safe-zone gold karaoke .ass subtitles (clears Follow bar & right icon column)."""
+    is_cjk = lang in ("ja", "ko")
     font_name = "Noto Sans CJK JP" if lang == "ja" else ("Noto Sans CJK KR" if lang == "ko" else "Montserrat")
     is_vertical = height > width
-    font_size = (46 if lang in ("ja", "ko") else 52) if is_vertical else (38 if lang in ("ja", "ko") else 42)
-    margin_v = int(height * 0.14) if is_vertical else int(height * 0.065)
-    margin_lr = 84 if is_vertical else 110
+
+    # Strict Reels/Shorts safe-zone sizing & margins:
+    # - Vertical bottom clearance: 24% (~460px on 1920) clears Follow button, caption bar & progress bar
+    # - Vertical left/right margin: 9% left (~97px), 13% right (~140px) clears right-side icon column
+    font_size = (40 if is_cjk else 46) if is_vertical else (36 if is_cjk else 42)
+    margin_v = int(height * 0.24) if is_vertical else int(height * 0.065)
+    margin_l = int(width * 0.09) if is_vertical else int(width * 0.06)
+    margin_r = int(width * 0.13) if is_vertical else int(width * 0.06)
 
     # Group into short readable lines (merge 1-word orphan into previous line)
-    max_words = 3 if (is_vertical and lang in ("de", "fr", "es", "pt")) else (4 if is_vertical else 7)
+    if is_vertical and is_cjk:
+        max_words = 6
+    elif is_vertical and lang in ("de", "fr", "es", "pt"):
+        max_words = 3
+    elif is_vertical:
+        max_words = 4
+    else:
+        max_words = 7
+
     groups: List[List[Dict]] = []
     for i in range(0, len(words), max_words):
         groups.append(words[i : i + max_words])
@@ -230,7 +272,7 @@ def build_gold_karaoke_ass(
         groups[-2].extend(groups[-1])
         groups.pop()
 
-    # WrapStyle: 0 = smart balanced wrapping so text NEVER overflows or jumps awkwardly!
+    # WrapStyle: 0 = smart balanced wrapping so text NEVER overflows screen edges
     header = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: {width}
@@ -240,7 +282,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Default,{font_name},{font_size},&H0037AFD4,&H00FAF7F5,&H00140D06,&H96000000,-1,0,0,0,100,100,0,0,1,3.5,2,2,{margin_lr},{margin_lr},{margin_v},1
+Style: Default,{font_name},{font_size},&H0037AFD4,&H00FAF7F5,&H00140D06,&HA0000000,-1,0,0,0,100,100,0,0,1,3.5,2,2,{margin_l},{margin_r},{margin_v},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -251,17 +293,23 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             continue
         start_s = grp[0]["start"]
         end_s = max(grp[-1]["end"], start_s + 0.4)
-        parts: List[str] = []
-        for w in grp:
-            dur_cs = max(8, int(round((w["end"] - w["start"]) * 100)))
-            safe_word = str(w["word"]).replace("{", "").replace("}", "").replace("\n", " ").strip()
-            if not safe_word:
+        if is_cjk:
+            # Explicit 2-line balanced wrap for CJK so long lines never clip on left/right edges
+            text = _wrap_cjk_two_lines(grp, max_chars_per_line=11 if is_vertical else 22)
+        else:
+            parts: List[str] = []
+            for w in grp:
+                dur_cs = max(8, int(round((w["end"] - w["start"]) * 100)))
+                safe_word = str(w["word"]).replace("{", "").replace("}", "").replace("\n", " ").strip()
+                if not safe_word:
+                    continue
+                parts.append(f"{{\\kf{dur_cs}}}{safe_word}")
+            if not parts:
                 continue
-            parts.append(f"{{\\kf{dur_cs}}}{safe_word}")
-        if not parts:
+            text = " ".join(parts)
+        if not text:
             continue
-        text = " ".join(parts) if lang != "ja" else "".join(parts)
-        # Explicitly anchor every cue bottom-center (\an2) inside safe-zone
+        # Anchor every cue bottom-center (\an2) inside the safe margins
         lines.append(f"Dialogue: 0,{_ass_time(start_s)},{_ass_time(end_s)},Default,,0,0,0,,{{\\an2}}{text}\n")
 
     out_ass.write_text("".join(lines), encoding="utf-8")
