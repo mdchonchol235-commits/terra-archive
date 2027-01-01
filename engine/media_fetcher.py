@@ -38,6 +38,27 @@ BAD_PIXABAY_TOKENS = {
     "shutterstock",
     "getty",
     "adobe",
+    "anime",
+    "comic",
+    "drawing",
+    "sketch",
+    "collage",
+    "cutout",
+    "2d",
+    "double exposure",
+    "split",
+    "infographic",
+    "chart",
+    "graph",
+    "diagram",
+    "meme",
+    "emoji",
+    "screenshot",
+    "office",
+    "selfie",
+    "car",
+    "city",
+    "smartphone",
 }
 
 
@@ -50,8 +71,10 @@ def generate_cf_flux_image(prompt: str, out_path: Path, width: int = 1024, heigh
         "Content-Type": "application/json",
     }
     safe_prompt = (
-        f"{prompt}, photorealistic cinematic nature documentary still, dramatic natural lighting, "
-        f"no text, no words, no watermark, no logos, no borders"
+        f"{prompt}, single crisp photorealistic nature documentary photograph, authentic wildlife and Earth ecosystem, "
+        f"dramatic natural lighting, sharp focus, clean single composition, "
+        f"no text, no words, no letters, no watermark, no logos, no borders, "
+        f"no 2D cutout, no cartoon, no illustration, no double exposure, no blurry double layer, no split screen, no collage"
     )
     payload = {"prompt": safe_prompt, "steps": CF_IMAGE_STEPS}
     import time as _time
