@@ -5375,14 +5375,14 @@
       "facebook_video_id": "1201205925757695",
       "facebook_url": "https://www.facebook.com/reel/1201205925757695",
       "facebook_publish_at": "2027-01-02T14:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1201205925757695_2173562269969319",
+      "facebook_commented_at": "2027-01-01T22:32:41.079437+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T20:57:05.193631+00:00",
-      "updated_at": "2027-01-01T20:57:05.193631+00:00",
-      "pending_comment_text": "What other extreme environments do you want Terra Archive to explore?"
+      "updated_at": "2027-01-01T22:32:41.079453+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
