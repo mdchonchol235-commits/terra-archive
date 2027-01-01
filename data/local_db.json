@@ -4648,14 +4648,14 @@
       "facebook_video_id": "1610183385507817",
       "facebook_url": "https://www.facebook.com/reel/1610183385507817",
       "facebook_publish_at": "2027-01-01T19:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1610183385507817_4204607759834769",
+      "facebook_commented_at": "2027-01-01T02:33:13.745049+00:00",
       "thumbnail_hash": "74c948f07ec323d0649a393b",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T01:48:42.799946+00:00",
-      "updated_at": "2027-01-01T01:48:42.799946+00:00",
-      "pending_comment_text": "What is the strangest artificial sound you think this bird could successfully replicate?"
+      "updated_at": "2027-01-01T02:33:13.745068+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
