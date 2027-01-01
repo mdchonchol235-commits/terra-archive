@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "BOSQUES ELÉCTRICOS",
-      "language": "es",
-      "created_at": "2026-12-30T20:53:23.518330+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "ELECTRIC FORESTS",
-      "language": "en",
-      "created_at": "2026-12-30T20:58:32.665648+00:00"
-    },
-    {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "太古の熱帯雨林",
-      "language": "ja",
-      "created_at": "2026-12-31T01:35:09.363511+00:00"
-    },
-    {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "태고의 열대우림",
-      "language": "ko",
-      "created_at": "2026-12-31T01:38:28.113267+00:00"
-    },
-    {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "URALTER REGENWALD",
-      "language": "de",
-      "created_at": "2026-12-31T01:41:46.790956+00:00"
-    },
-    {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "FORÊT PRIMORDIALE",
-      "language": "fr",
-      "created_at": "2026-12-31T01:44:59.028950+00:00"
-    },
-    {
-      "bg_hash": "e474146dd7f3a4ca71f61259",
-      "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
-      "headline": "FLORESTA ANCESTRAL",
-      "language": "pt",
-      "created_at": "2026-12-31T01:48:27.113575+00:00"
-    },
-    {
       "bg_hash": "e474146dd7f3a4ca71f61259",
       "prompt": "Ultra-photorealistic cinematic close-up of a prehistoric primitive fern frond glowing under sunlight, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody rainforest background, no text, no watermark, no logos",
       "headline": "SELVA MILENARIA",
@@ -209,6 +160,55 @@
       "headline": "NATURE'S MASTER IMPOSTER",
       "language": "en",
       "created_at": "2027-01-01T01:47:03.634801+00:00"
+    },
+    {
+      "bg_hash": "29527bbd75999c831961a149",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "深海の静かなる光",
+      "language": "ja",
+      "created_at": "2027-01-01T04:36:21.260131+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "바다의 침묵하는 빛",
+      "language": "ko",
+      "created_at": "2027-01-01T04:46:20.133560+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "STILLES MEERESLEUCHTEN",
+      "language": "de",
+      "created_at": "2027-01-01T04:56:31.629159+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "L'ÉCLAT DES ABYSSES",
+      "language": "fr",
+      "created_at": "2027-01-01T05:06:03.224300+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "BRILHO ABISSAL",
+      "language": "pt",
+      "created_at": "2027-01-01T05:14:49.491968+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "BRILLO ABISAL SILENCIOSO",
+      "language": "es",
+      "created_at": "2027-01-01T05:24:18.595162+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
+      "headline": "OCEAN'S SILENT GLOW",
+      "language": "en",
+      "created_at": "2027-01-01T05:42:15.130915+00:00"
     }
   ]
 }
