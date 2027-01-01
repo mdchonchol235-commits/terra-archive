@@ -235,6 +235,32 @@ def _wrap_cjk_two_lines(words: List[Dict], max_chars_per_line: int = 11) -> str:
     return f"{_fmt(words[:split_idx])}\\N{_fmt(words[split_idx:])}"
 
 
+def _wrap_latin_two_lines(words: List[Dict], max_chars_per_line: int = 20) -> str:
+    """Wrap long multilingual Latin karaoke phrases into at most 2 balanced lines using \\N."""
+    def _fmt(seg: List[Dict]) -> str:
+        out: List[str] = []
+        for w in seg:
+            dur_cs = max(8, int(round((w["end"] - w["start"]) * 100)))
+            safe_word = str(w["word"]).replace("{", "").replace("}", "").replace("\n", " ").strip()
+            if safe_word:
+                out.append(f"{{\\kf{dur_cs}}}{safe_word}")
+        return " ".join(out)
+
+    plain = " ".join(str(w["word"]).strip() for w in words if str(w["word"]).strip())
+    if len(plain) <= max_chars_per_line or len(words) < 2:
+        return _fmt(words)
+
+    mid = len(plain) / 2.0
+    acc = 0
+    split_idx = len(words) // 2
+    for i, w in enumerate(words):
+        acc += len(str(w["word"]).strip()) + 1
+        if acc >= mid:
+            split_idx = min(len(words) - 1, max(1, i + 1))
+            break
+    return f"{_fmt(words[:split_idx])}\\N{_fmt(words[split_idx:])}"
+
+
 def build_gold_karaoke_ass(
     words: List[Dict],
     out_ass: Path,
@@ -242,18 +268,18 @@ def build_gold_karaoke_ass(
     height: int = 1920,
     lang: str = "en",
 ) -> Path:
-    """Build crisp Reels/Shorts safe-zone gold karaoke .ass subtitles (clears Follow bar & right icon column)."""
+    """Build crisp Reels/Shorts & Long-form safe-zone gold karaoke .ass subtitles."""
     is_cjk = lang in ("ja", "ko")
     font_name = "Noto Sans CJK JP" if lang == "ja" else ("Noto Sans CJK KR" if lang == "ko" else "Montserrat")
     is_vertical = height > width
 
-    # Strict Reels/Shorts safe-zone sizing & margins:
-    # - Vertical bottom clearance: 24% (~460px on 1920) clears Follow button, caption bar & progress bar
-    # - Vertical left/right margin: 9% left (~97px), 13% right (~140px) clears right-side icon column
+    # Strict safe-zone sizing & margins:
+    # - Vertical (Reels/Shorts): 9% left, 13% right (clears right icon column), 24% bottom (clears Follow/caption bar)
+    # - Horizontal (Long-form): 8% left/right, 10% bottom (clears player scrub bar & controls)
     font_size = (40 if is_cjk else 46) if is_vertical else (36 if is_cjk else 42)
-    margin_v = int(height * 0.24) if is_vertical else int(height * 0.065)
-    margin_l = int(width * 0.09) if is_vertical else int(width * 0.06)
-    margin_r = int(width * 0.13) if is_vertical else int(width * 0.06)
+    margin_v = int(height * 0.24) if is_vertical else int(height * 0.10)
+    margin_l = int(width * 0.09) if is_vertical else int(width * 0.08)
+    margin_r = int(width * 0.13) if is_vertical else int(width * 0.08)
 
     # Group into short readable lines (merge 1-word orphan into previous line)
     if is_vertical and is_cjk:
@@ -262,6 +288,8 @@ def build_gold_karaoke_ass(
         max_words = 3
     elif is_vertical:
         max_words = 4
+    elif is_cjk:
+        max_words = 10
     else:
         max_words = 7
 
@@ -297,16 +325,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             # Explicit 2-line balanced wrap for CJK so long lines never clip on left/right edges
             text = _wrap_cjk_two_lines(grp, max_chars_per_line=11 if is_vertical else 22)
         else:
-            parts: List[str] = []
-            for w in grp:
-                dur_cs = max(8, int(round((w["end"] - w["start"]) * 100)))
-                safe_word = str(w["word"]).replace("{", "").replace("}", "").replace("\n", " ").strip()
-                if not safe_word:
-                    continue
-                parts.append(f"{{\\kf{dur_cs}}}{safe_word}")
-            if not parts:
-                continue
-            text = " ".join(parts)
+            # Explicit 2-line balanced wrap for long multilingual Latin phrases
+            text = _wrap_latin_two_lines(grp, max_chars_per_line=18 if is_vertical else 38)
         if not text:
             continue
         # Anchor every cue bottom-center (\an2) inside the safe margins
