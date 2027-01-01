@@ -264,13 +264,29 @@ def compose_video(
         next_in += 1
 
     if WATERMARK_PATH.exists():
-        inputs += ["-i", str(WATERMARK_PATH)]
-        wm_w = 130 if height > width else 110
-        wm_x = f"W-w-36"
-        wm_y = f"H-h-{'260' if height > width else '36'}"
-        filter_parts.append(
-            f"[{next_in}:v]scale={wm_w}:-1,format=rgba,colorchannelmixer=aa=0.52[wm]"
+        # Create a sleek dark-scrim TA badge so it stays crisp and NEVER sits under FB/YT right-side icons
+        is_vertical = height > width
+        wm_size = 86 if is_vertical else 96
+        wm_scrim_path = work_dir / "ta_badge_scrim.png"
+        badge_canvas = Image.new("RGBA", (wm_size + 16, wm_size + 16), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(badge_canvas)
+        bd.ellipse(
+            (0, 0, wm_size + 15, wm_size + 15),
+            fill=(6, 13, 20, 175),
+            outline=(212, 175, 55, 195),
+            width=2,
         )
+        wm_img = Image.open(WATERMARK_PATH).convert("RGBA").resize((wm_size, wm_size), Image.Resampling.LANCZOS)
+        badge_canvas.alpha_composite(wm_img, (8, 8))
+        badge_canvas.save(wm_scrim_path, format="PNG")
+
+        inputs += ["-i", str(wm_scrim_path)]
+        if is_vertical:
+            # Top-left safe corner (aligned cleanly with top Era badge; clears right icons & bottom Follow bar)
+            wm_x, wm_y = "48", "92"
+        else:
+            wm_x, wm_y = "W-w-44", "H-h-44"
+        filter_parts.append(f"[{next_in}:v]format=rgba,colorchannelmixer=aa=0.88[wm]")
         filter_parts.append(f"{current_v}[wm]overlay={wm_x}:{wm_y}[vwm]")
         current_v = "[vwm]"
         next_in += 1
