@@ -5164,14 +5164,14 @@
       "facebook_video_id": "1049280117609125",
       "facebook_url": "https://www.facebook.com/reel/1049280117609125",
       "facebook_publish_at": "2027-01-02T08:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1049280117609125_2768058030264283",
+      "facebook_commented_at": "2027-01-01T21:33:03.256625+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T20:44:02.732221+00:00",
-      "updated_at": "2027-01-01T20:44:02.732221+00:00",
-      "pending_comment_text": "Welche anderen extremen Lebensräume soll Terra Archive als Nächstes erforschen?"
+      "updated_at": "2027-01-01T21:33:03.256647+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "35f4eac1-3303-4611-9032-507e7476a9b7",
@@ -5217,14 +5217,14 @@
       "facebook_video_id": "1083762074766139",
       "facebook_url": "https://www.facebook.com/reel/1083762074766139",
       "facebook_publish_at": "2027-01-02T08:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1083762074766139_2190597191842725",
+      "facebook_commented_at": "2027-01-01T21:33:06.640237+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a translucent amphipod under extreme deep-sea pressure, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T20:46:50.889167+00:00",
-      "updated_at": "2027-01-01T20:46:50.889167+00:00",
-      "pending_comment_text": "Quels autres environnements extrêmes aimeriez-vous que Terra Archive explore ?"
+      "updated_at": "2027-01-01T21:33:06.640259+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "f712ba8d-3fd1-423a-b5d5-15bba12a88e1",
