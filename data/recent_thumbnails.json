@@ -2,55 +2,6 @@
   "entries": [
     {
       "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "EL GIGANTE SILENCIOSO",
-      "language": "es",
-      "created_at": "2026-12-30T07:01:07.172460+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single textured golden aspen trunk in autumn, strong figure-ground separation, dramatic rim lighting, deep blurred background of an endless forest, 8k resolution, photorealistic, no text, no watermark, no logos",
-      "headline": "THE SILENT GIANT",
-      "language": "en",
-      "created_at": "2026-12-30T07:55:09.942910+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "光る神秘の森",
-      "language": "ja",
-      "created_at": "2026-12-30T20:36:03.091287+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "형광빛의 숲",
-      "language": "ko",
-      "created_at": "2026-12-30T20:39:11.124022+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "LEUCHTEND WÄLDER",
-      "language": "de",
-      "created_at": "2026-12-30T20:42:23.993103+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "FORÊTS ÉLECTRIQUES",
-      "language": "fr",
-      "created_at": "2026-12-30T20:45:34.291035+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "FLORESTAS ELÉTRICAS",
-      "language": "pt",
-      "created_at": "2026-12-30T20:50:31.795123+00:00"
-    },
-    {
-      "bg_hash": "acb929d9267814658fa4e50f",
       "prompt": "Ultra-photorealistic cinematic close-up of a single glowing green mushroom on dark forest bark, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "headline": "BOSQUES ELÉCTRICOS",
       "language": "es",
@@ -209,6 +160,55 @@
       "headline": "DEFYING DEATH",
       "language": "en",
       "created_at": "2026-12-31T20:49:26.117520+00:00"
+    },
+    {
+      "bg_hash": "2cfd33dceda5745904b0dc9f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "完璧なる声の模倣者",
+      "language": "ja",
+      "created_at": "2027-01-01T01:32:24.537116+00:00"
+    },
+    {
+      "bg_hash": "ac54d0b3cf5de524ff504233",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "자연의 위대한 모방꾼",
+      "language": "ko",
+      "created_at": "2027-01-01T01:34:35.186667+00:00"
+    },
+    {
+      "bg_hash": "99a23a20b65ae7d78db3819c",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "MEISTER DER TÄUSCHUNG",
+      "language": "de",
+      "created_at": "2027-01-01T01:36:53.151200+00:00"
+    },
+    {
+      "bg_hash": "90def9b14296cddefe93498e",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "LE MAÎTRE DE L'IMITATION",
+      "language": "fr",
+      "created_at": "2027-01-01T01:39:10.375017+00:00"
+    },
+    {
+      "bg_hash": "944b424a3ed93ca778f1e301",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "MESTRE DA MIMÉTICA",
+      "language": "pt",
+      "created_at": "2027-01-01T01:41:18.434950+00:00"
+    },
+    {
+      "bg_hash": "f519bf40a8dc9daec5312e7f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "EL GRAN IMPOSTOR",
+      "language": "es",
+      "created_at": "2027-01-01T01:43:21.477831+00:00"
+    },
+    {
+      "bg_hash": "74c948f07ec323d0649a393b",
+      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "NATURE'S MASTER IMPOSTER",
+      "language": "en",
+      "created_at": "2027-01-01T01:47:03.634801+00:00"
     }
   ]
 }
