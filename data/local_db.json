@@ -4907,14 +4907,14 @@
       "facebook_video_id": "1174710558534694",
       "facebook_url": "https://www.facebook.com/1623564567497579/videos/1174710558534694",
       "facebook_publish_at": "2027-01-01T22:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1174710558534694_3538245476375629",
+      "facebook_commented_at": "2027-01-01T07:03:05.528563+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T05:21:54.426563+00:00",
-      "updated_at": "2027-01-01T05:21:54.426563+00:00",
-      "pending_comment_text": "Se você pudesse fazer uma pergunta a uma criatura das profundezas através de flashes de luz, o que gostaria de saber?"
+      "updated_at": "2027-01-01T07:03:05.528579+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "8ed4e104-2255-4877-8e99-5c6cb439ea30",
@@ -4960,14 +4960,14 @@
       "facebook_video_id": "1873289347240773",
       "facebook_url": "https://www.facebook.com/1559066850619287/videos/1873289347240773",
       "facebook_publish_at": "2027-01-02T01:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1873289347240773_1702481458290790",
+      "facebook_commented_at": "2027-01-01T07:03:08.702694+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a single glowing deep-sea Atolla jellyfish, strong figure-ground separation against pitch-black abyssal water, electric blue bioluminescent rim lighting, deep blurred background, 8k resolution, photorealistic, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-01T05:31:35.746569+00:00",
-      "updated_at": "2027-01-01T05:31:35.746569+00:00",
-      "pending_comment_text": "Si pudieras hacerle una pregunta a una criatura de las profundidades a través de destellos de luz, ¿qué te gustaría saber?"
+      "updated_at": "2027-01-01T07:03:08.702712+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "3a3eba06-8f63-4ba3-bb9c-f42788e953f2",
