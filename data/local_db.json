@@ -5764,14 +5764,14 @@
       "facebook_video_id": "30737338549201173",
       "facebook_url": "https://www.facebook.com/1560547480470366/videos/30737338549201173",
       "facebook_publish_at": "2027-01-02T11:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "122107165983597720_1730233508811283",
+      "facebook_commented_at": "2027-01-02T08:02:38.208330+00:00",
       "thumbnail_hash": "e2027273c652eedae8d0f4f7",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T04:47:17.831845+00:00",
-      "updated_at": "2027-01-02T04:47:17.831845+00:00",
-      "pending_comment_text": "硫黄と熱エネルギーを動力源として完全な暗闇の中で生命が繁栄できるのであれば、木星の衛星エウロパの氷の下にも同様の生態系が存在するのではないでしょうか？"
+      "updated_at": "2027-01-02T08:02:38.208345+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "cd0ca076-9834-4759-b729-aff746280af0",
@@ -5817,14 +5817,14 @@
       "facebook_video_id": "1243331165321699",
       "facebook_url": "https://www.facebook.com/1521546944377944/videos/1243331165321699",
       "facebook_publish_at": "2027-01-02T11:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "122107559673510361_29320564420977731",
+      "facebook_commented_at": "2027-01-02T08:02:39.034534+00:00",
       "thumbnail_hash": "125019bfbcee84d87aa69bd2",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T05:00:24.3736+00:00",
-      "updated_at": "2027-01-02T05:00:24.3736+00:00",
-      "pending_comment_text": "황과 열을 에너지 삼아 완전한 어둠 속에서 생명이 번성할 수 있다면, 목성의 위성 유로파의 얼음 아래에도 이와 유사한 생태계가 존재할 수 있지 않을까요?"
+      "updated_at": "2027-01-02T08:02:39.034549+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "e4145076-54b1-477b-971f-fc30dfe989fc",
