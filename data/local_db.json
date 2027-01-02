@@ -5618,14 +5618,14 @@
       "facebook_video_id": "1183594650744396",
       "facebook_url": "https://www.facebook.com/reel/1183594650744396",
       "facebook_publish_at": "2027-01-02T16:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1183594650744396_1228643563161496",
+      "facebook_commented_at": "2027-01-02T03:03:10.022080+00:00",
       "thumbnail_hash": "21eb2c0a5c41bb8ed290161f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T01:45:25.295053+00:00",
-      "updated_at": "2027-01-02T01:45:25.295053+00:00",
-      "pending_comment_text": "Qual criatura das profundezas o Terra Archive deve explorar a seguir?"
+      "updated_at": "2027-01-02T03:03:10.022100+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "d016421d-784a-40e0-8ea7-bb38fbef4aff",
@@ -5668,14 +5668,14 @@
       "facebook_video_id": "1486843860270446",
       "facebook_url": "https://www.facebook.com/reel/1486843860270446",
       "facebook_publish_at": "2027-01-02T19:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1486843860270446_3023215058071414",
+      "facebook_commented_at": "2027-01-02T03:03:12.820686+00:00",
       "thumbnail_hash": "292c163597b6f6694752a144",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T01:48:07.980323+00:00",
-      "updated_at": "2027-01-02T01:48:07.980323+00:00",
-      "pending_comment_text": "¿Qué criatura de las profundidades debería explorar Terra Archive a continuación?"
+      "updated_at": "2027-01-02T03:03:12.820705+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "b6384807-eb3f-489c-befa-ae048f932abe",
