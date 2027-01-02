@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "b63d5a1184c1159ef26701cb",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "VENCIÉNDOLE A LA MUERTE",
-      "language": "es",
-      "created_at": "2026-12-31T20:45:30.590980+00:00"
-    },
-    {
-      "bg_hash": "576057d02b51d7bda2403fad",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "DEFYING DEATH",
-      "language": "en",
-      "created_at": "2026-12-31T20:49:26.117520+00:00"
-    },
-    {
-      "bg_hash": "2cfd33dceda5745904b0dc9f",
-      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "完璧なる声の模倣者",
-      "language": "ja",
-      "created_at": "2027-01-01T01:32:24.537116+00:00"
-    },
-    {
-      "bg_hash": "ac54d0b3cf5de524ff504233",
-      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "자연의 위대한 모방꾼",
-      "language": "ko",
-      "created_at": "2027-01-01T01:34:35.186667+00:00"
-    },
-    {
-      "bg_hash": "99a23a20b65ae7d78db3819c",
-      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "MEISTER DER TÄUSCHUNG",
-      "language": "de",
-      "created_at": "2027-01-01T01:36:53.151200+00:00"
-    },
-    {
-      "bg_hash": "90def9b14296cddefe93498e",
-      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "LE MAÎTRE DE L'IMITATION",
-      "language": "fr",
-      "created_at": "2027-01-01T01:39:10.375017+00:00"
-    },
-    {
-      "bg_hash": "944b424a3ed93ca778f1e301",
-      "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "MESTRE DA MIMÉTICA",
-      "language": "pt",
-      "created_at": "2027-01-01T01:41:18.434950+00:00"
-    },
-    {
       "bg_hash": "f519bf40a8dc9daec5312e7f",
       "prompt": "Ultra-photorealistic cinematic close-up of a superb lyrebird perched on a mossy log in an Australian rainforest, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "headline": "EL GRAN IMPOSTOR",
@@ -209,6 +160,55 @@
       "headline": "TRANSPARENT SKULL",
       "language": "en",
       "created_at": "2027-01-02T01:50:32.036620+00:00"
+    },
+    {
+      "bg_hash": "e2027273c652eedae8d0f4f7",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "太陽なき世界の命",
+      "language": "ja",
+      "created_at": "2027-01-02T04:36:26.805043+00:00"
+    },
+    {
+      "bg_hash": "125019bfbcee84d87aa69bd2",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "태양 없는 삶",
+      "language": "ko",
+      "created_at": "2027-01-02T04:50:13.251467+00:00"
+    },
+    {
+      "bg_hash": "e9bc79a92e35dba5ec5866e8",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "LEBEN OHNE SONNE",
+      "language": "de",
+      "created_at": "2027-01-02T05:03:22.443609+00:00"
+    },
+    {
+      "bg_hash": "efc2dacda551c05c42dc364c",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "VIE SANS SOLEIL",
+      "language": "fr",
+      "created_at": "2027-01-02T05:15:11.492905+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "VIDA SEM SOL",
+      "language": "pt",
+      "created_at": "2027-01-02T05:27:56.453876+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "VIDA SIN SOL",
+      "language": "es",
+      "created_at": "2027-01-02T05:40:13.491812+00:00"
+    },
+    {
+      "bg_hash": "46ce8312ccf55c9f5937cee0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
+      "headline": "LIFE WITHOUT SUN",
+      "language": "en",
+      "created_at": "2027-01-02T06:03:52.822762+00:00"
     }
   ]
 }
