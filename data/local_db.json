@@ -5977,14 +5977,14 @@
       "facebook_video_id": "1256056963420574",
       "facebook_url": "https://www.facebook.com/1623564567497579/videos/1256056963420574",
       "facebook_publish_at": "2027-01-02T22:30:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1256056963420574_1170050952578496",
+      "facebook_commented_at": "2027-01-02T07:02:59.601887+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T05:37:33.064559+00:00",
-      "updated_at": "2027-01-02T05:37:33.064559+00:00",
-      "pending_comment_text": "Se a vida pode prosperar na total escuridão alimentada por enxofre e calor, será que ecossistemas semelhantes poderiam existir sob o gelo da lua Europa de Júpiter?"
+      "updated_at": "2027-01-02T07:02:59.601906+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "fa3dcd02-3cee-4974-9c09-e678b970e56d",
@@ -6030,14 +6030,14 @@
       "facebook_video_id": "1073378142495535",
       "facebook_url": "https://www.facebook.com/1559066850619287/videos/1073378142495535",
       "facebook_publish_at": "2027-01-03T01:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1073378142495535_1202700175548447",
+      "facebook_commented_at": "2027-01-02T07:03:02.317516+00:00",
       "thumbnail_hash": "46ce8312ccf55c9f5937cee0",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a giant hydrothermal tubeworm cluster bathed in crimson and cobalt thermal glow, strong figure-ground separation, dramatic rim lighting, deep blurred abyssal background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T05:50:12.550813+00:00",
-      "updated_at": "2027-01-02T05:50:12.550813+00:00",
-      "pending_comment_text": "Si la vida puede prosperar en total oscuridad impulsada por azufre y calor, ¿podrían existir ecosistemas similares bajo el hielo de Europa, la luna de Júpiter?"
+      "updated_at": "2027-01-02T07:03:02.317535+00:00",
+      "pending_comment_text": ""
     },
     {
       "id": "68677595-3c98-41bf-9c5c-3bb04b688824",
