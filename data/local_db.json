@@ -5717,14 +5717,14 @@
       "facebook_video_id": "1937216954110905",
       "facebook_url": "https://www.facebook.com/reel/1937216954110905",
       "facebook_publish_at": "2027-01-02T19:00:00+00:00",
-      "facebook_comment_id": null,
-      "facebook_commented_at": null,
+      "facebook_comment_id": "1937216954110905_1060389230440668",
+      "facebook_commented_at": "2027-01-02T02:32:36.599816+00:00",
       "thumbnail_hash": "83c84634b96c0ac8ac522a4f",
       "thumbnail_prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "error_message": null,
       "created_at": "2027-01-02T01:52:33.703806+00:00",
-      "updated_at": "2027-01-02T01:52:33.703806+00:00",
-      "pending_comment_text": "Which deep-sea creature should Terra Archive explore next?"
+      "updated_at": "2027-01-02T02:32:36.599831+00:00",
+      "pending_comment_text": ""
     }
   ],
   "topic_history": [
