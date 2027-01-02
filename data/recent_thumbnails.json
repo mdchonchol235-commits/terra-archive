@@ -1,55 +1,6 @@
 {
   "entries": [
     {
-      "bg_hash": "7df7af3b7613ac38e8c4a8f5",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "VIDA EN EL ABISMO",
-      "language": "es",
-      "created_at": "2026-12-31T05:27:55.185517+00:00"
-    },
-    {
-      "bg_hash": "0fa4a11335a31361752921f9",
-      "prompt": "Ultra-photorealistic cinematic close-up of ONE translucent amphipod resting on dark hydrothermal basalt, strong figure-ground separation, dramatic electric blue rim lighting, deep blurred abyss background, no text, no watermark, no logos",
-      "headline": "LIFE AT THE BOTTOM",
-      "language": "en",
-      "created_at": "2026-12-31T05:47:27.850327+00:00"
-    },
-    {
-      "bg_hash": "2a0f1aaa5b9ec1e71cb30b6e",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "死を克服する",
-      "language": "ja",
-      "created_at": "2026-12-31T20:32:48.528447+00:00"
-    },
-    {
-      "bg_hash": "76a8762e7f4fc6ebc751c10c",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "죽음을 거스르다",
-      "language": "ko",
-      "created_at": "2026-12-31T20:35:30.431199+00:00"
-    },
-    {
-      "bg_hash": "d6a37fe2a2b62e362880332b",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "ÜBERLISTET DEN TOD",
-      "language": "de",
-      "created_at": "2026-12-31T20:38:13.927540+00:00"
-    },
-    {
-      "bg_hash": "b87958c63c3e3a560640c8a2",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "VAINCRE LA MORT",
-      "language": "fr",
-      "created_at": "2026-12-31T20:40:47.025640+00:00"
-    },
-    {
-      "bg_hash": "ab405aebac313c6c304047cc",
-      "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
-      "headline": "VENCENDO A MORTE",
-      "language": "pt",
-      "created_at": "2026-12-31T20:43:09.868335+00:00"
-    },
-    {
       "bg_hash": "b63d5a1184c1159ef26701cb",
       "prompt": "Ultra-photorealistic cinematic close-up of a glowing Turritopsis dohrnii jellyfish, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
       "headline": "VENCIÉNDOLE A LA MUERTE",
@@ -209,6 +160,55 @@
       "headline": "CRUSHING DEPTH",
       "language": "en",
       "created_at": "2027-01-01T20:55:24.436724+00:00"
+    },
+    {
+      "bg_hash": "6db3205fd3b29bd176e25fe0",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "透き通る頭部",
+      "language": "ja",
+      "created_at": "2027-01-02T01:32:44.508107+00:00"
+    },
+    {
+      "bg_hash": "e3f87579fea0a3e65e4eeee7",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "투명한 두개골",
+      "language": "ko",
+      "created_at": "2027-01-02T01:35:31.050289+00:00"
+    },
+    {
+      "bg_hash": "4f9fd01a2ab56561f54a7e50",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "TRANSPARENTER SCHÄDEL",
+      "language": "de",
+      "created_at": "2027-01-02T01:38:12.026161+00:00"
+    },
+    {
+      "bg_hash": "3649f0e75589c114fd003beb",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "CRÂNE TRANSPARENT",
+      "language": "fr",
+      "created_at": "2027-01-02T01:40:48.588867+00:00"
+    },
+    {
+      "bg_hash": "21eb2c0a5c41bb8ed290161f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "CRÂNIO TRANSPARENTE",
+      "language": "pt",
+      "created_at": "2027-01-02T01:43:16.095073+00:00"
+    },
+    {
+      "bg_hash": "292c163597b6f6694752a144",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "CRÁNEO TRANSPARENTE",
+      "language": "es",
+      "created_at": "2027-01-02T01:45:51.543005+00:00"
+    },
+    {
+      "bg_hash": "83c84634b96c0ac8ac522a4f",
+      "prompt": "Ultra-photorealistic cinematic close-up of a barreleye fish with a transparent liquid-filled shield revealing glowing green eyes, strong figure-ground separation, dramatic rim lighting, shallow depth of field, dark moody background, no text, no watermark, no logos",
+      "headline": "TRANSPARENT SKULL",
+      "language": "en",
+      "created_at": "2027-01-02T01:50:32.036620+00:00"
     }
   ]
 }
